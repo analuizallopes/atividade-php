@@ -51,7 +51,7 @@ export function Inclusive() {
     <section id="inclusivo" className="bg-white py-24 sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="relative mx-auto aspect-square w-full max-w-md" data-reveal="zoom" aria-hidden="true">
-          <div className="absolute inset-0 animate-[spin_30s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,#2E7DD7,#6D4AFF,#E0394A,#F2B632,#3F8F4E,#2E7DD7)] opacity-80 blur-2xl" />
+          <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#2E7DD7,#6D4AFF,#E0394A,#F2B632,#3F8F4E,#2E7DD7)] opacity-80 glow" />
           <div className="absolute inset-8 flex items-center justify-center rounded-full bg-white shadow-2xl">
             <HeartHandshake className="h-28 w-28 text-rose" strokeWidth={1.4} />
           </div>
@@ -84,7 +84,7 @@ export function Trial() {
         <SectionHeading eyebrow={trial.eyebrow} title={trial.title} light />
         <ol className="grid gap-6 text-left md:grid-cols-3" data-stagger>
           {trial.steps.map((s, i) => (
-            <li key={s.title} className="relative rounded-[2rem] border border-white/20 bg-white/10 p-8 backdrop-blur-md">
+            <li key={s.title} className="relative rounded-[2rem] border border-white/20 bg-white/10 p-8">
               <span className="font-display text-6xl font-black text-white/25">{i + 1}</span>
               <h3 className="mt-2 text-2xl font-extrabold">{s.title}</h3>
               <p className="mt-2 text-white/80">{s.text}</p>

@@ -21,7 +21,7 @@ function PromoBar() {
       <p className="flex items-center gap-2 text-center font-display font-extrabold sm:text-left"><Sparkles className="h-5 w-5 shrink-0" />{plans.promo.text}</p>
       <div className="flex gap-2" aria-label="Tempo restante da promoção">
         {[['d', 'dias'], ['h', 'horas'], ['m', 'min'], ['s', 'seg']].map(([k, l]) => (
-          <div key={k} className="min-w-14 rounded-xl bg-white/15 px-2 py-1.5 text-center backdrop-blur">
+          <div key={k} className="min-w-14 rounded-xl bg-white/15 px-2 py-1.5 text-center">
             <span className="block font-display text-2xl font-black tabular-nums">{String(c[k]).padStart(2, '0')}</span>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-white/75">{l}</span>
           </div>
@@ -135,7 +135,7 @@ export function Events() {
       </div>
 
       {open !== null && list[open] && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-900/90 p-4 backdrop-blur-md animate-[fadeIn_.3s_ease]" role="dialog" aria-modal="true" aria-label={list[open].title} onClick={() => setOpen(null)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-900/90 p-4 animate-[fadeIn_.3s_ease]" role="dialog" aria-modal="true" aria-label={list[open].title} onClick={() => setOpen(null)}>
           <div className="relative w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl"><Photo src={list[open].photo} alt={list[open].title} emoji={list[open].emoji} seed={open + 1} /></div>
             <p className="mt-4 text-center font-display text-xl font-extrabold">{list[open].title}</p>
@@ -224,7 +224,7 @@ export function Testimonials() {
 export function Online() {
   return (
     <section id="online" className="relative overflow-hidden bg-navy py-24 text-white sm:py-32">
-      <div className="absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-violet/40 blur-[120px]" />
+      <div className="absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-violet/40 glow" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow={online.eyebrow} title={online.title} light center={false} />
@@ -244,7 +244,7 @@ export function Online() {
         </div>
         {/* Mockup de videochamada */}
         <div className="relative" data-reveal="right" aria-hidden="true">
-          <div className="rounded-[2rem] bg-white/10 p-3 shadow-2xl ring-1 ring-white/20 backdrop-blur">
+          <div className="rounded-[2rem] bg-white/10 p-3 shadow-2xl ring-1 ring-white/20">
             <div className="flex items-center gap-1.5 px-2 pb-3"><span className="h-3 w-3 rounded-full bg-rose" /><span className="h-3 w-3 rounded-full bg-amber-400" /><span className="h-3 w-3 rounded-full bg-emerald-400" /><span className="ml-3 text-xs text-white/60">Aula ao vivo · Bloom</span></div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-3 aspect-video overflow-hidden rounded-2xl"><Photo alt="Professor(a)" emoji="👩‍🏫" seed={0} /></div>

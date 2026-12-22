@@ -31,14 +31,39 @@ export const whatsapp = {
   defaultMessage: 'Olá, Bloom! Vim pelo site e quero agendar minha aula experimental gratuita. 🌸',
 }
 
+/* ---------- PÁGINAS DO SITE ----------
+   O site é dividido em páginas leves. `nav` é o menu; `explore` são os cartões
+   da página inicial que levam para as outras páginas. */
 export const nav = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Cursos', href: '#cursos' },
-  { label: 'Professores', href: '#professores' },
-  { label: 'Planos', href: '#planos' },
-  { label: 'Depoimentos', href: '#depoimentos' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Início', href: 'index.html' },
+  { label: 'A Escola', href: 'escola.html' },
+  { label: 'Cursos', href: 'cursos.html' },
+  { label: 'Planos', href: 'planos.html' },
+  { label: 'Teste de nível', href: 'teste.html' },
+  { label: 'Contato', href: 'contato.html' },
 ]
+
+export const pages = {
+  escola: { title: 'A Escola', subtitle: 'Faça o tour virtual, conheça nossa história, os diretores, os professores e os eventos da Bloom.' },
+  cursos: { title: 'Cursos e metodologia', subtitle: 'Inglês e espanhol para todas as idades: cursos, níveis, formatos de aula e como funciona uma aula na Bloom.' },
+  planos: { title: 'Planos e valores', subtitle: 'Escolha o plano ideal e tire suas dúvidas.' },
+  teste: { title: 'Teste de nível', subtitle: 'Descubra seu nível de inglês em 2 minutos e aprenda uma expressão nova por dia.' },
+  contato: { title: 'Contato', subtitle: 'Venha nos visitar em Goiatuba ou fale com a gente pelo WhatsApp.' },
+}
+
+export const explore = {
+  eyebrow: 'Explore a Bloom',
+  title: 'Tudo o que você precisa saber',
+  items: [
+    { href: 'escola.html#tour', emoji: '🏫', title: 'Tour virtual', text: 'Entre na escola sem sair de casa: da fachada até a sala de aula.', image: 'tour/wide-024.webp' },
+    { href: 'cursos.html', emoji: '📚', title: 'Cursos e níveis', text: 'Kids, teens, adultos, conversação, intensivo e mais.' },
+    { href: 'teste.html', emoji: '🎯', title: 'Teste de nível', text: 'Descubra seu nível de inglês em 2 minutos.' },
+    { href: 'planos.html', emoji: '💳', title: 'Planos e valores', text: 'Planos, descontos e formas de pagamento.' },
+    { href: 'escola.html#professores', emoji: '👩‍🏫', title: 'Professores', text: 'Conheça quem vai te acompanhar nessa jornada.' },
+    { href: 'escola.html#eventos', emoji: '🎃', title: 'Eventos', text: 'Halloween, Thanksgiving, formaturas e muito mais.' },
+  ],
+}
+
 
 /* ---------- 2. HERO ---------- */
 export const hero = {

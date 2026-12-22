@@ -1,7 +1,8 @@
 # Bloom Language School: site one-page
 
 Site da **Bloom Language School**, escola de inglês e espanhol em Goiatuba-GO.
-Feito com React + Vite + Tailwind CSS v4 + GSAP (ScrollTrigger) + Three.js/React Three Fiber + Lenis.
+Feito com Vite + Preact (API do React, bem mais leve) + Tailwind CSS v4. Animações em CSS puro.
+O site é dividido em páginas leves: cada página baixa só o que precisa.
 
 ## Como rodar
 
@@ -31,35 +32,49 @@ A pasta `dist/` pode ser publicada em qualquer hospedagem estática (Netlify, Ve
 - **Seções opcionais:** `inclusive.enabled`, `testimonials.videos` (IDs do YouTube), `footer.studentArea`, redes sociais vazias ficam ocultas.
 - **SEO:** título, descrição e dados da escola (schema.org) ficam em `index.html`.
 
-## Tour 3D ("Entrando na escola")
+## Páginas
 
-- **Desktop:** cena 3D em tempo real (`src/three/SchoolScene.jsx`), carregada sob demanda quando o visitante começa a rolar.
-  A câmera percorre fachada → porta → recepção → sala de aula conforme o scroll (seção fixada + GSAP ScrollTrigger).
-  A recepção foi inspirada no render enviado: painel de madeira com o selo iluminado, sofá com almofadas azuis, porta azul com listras.
-- **Celular:** versão leve com sequência de 48 imagens (`public/tour/*.webp`) geradas a partir da própria cena 3D.
-  Se a cena mudar, gere as imagens de novo:
+| Arquivo | Página | Seções |
+|---|---|---|
+| `index.html` → `src/pages/home.jsx` | Início | Hero, resumo da escola, números, prévia dos cursos, "Explore a Bloom" (botões para as outras páginas), aula grátis, depoimentos |
+| `escola.html` → `src/pages/escola.jsx` | A Escola | Tour virtual, história, diretores, números, professores, atendimento inclusivo, eventos, resultados |
+| `cursos.html` → `src/pages/cursos.jsx` | Cursos | Cursos, níveis, formatos, metodologia, 5 motivos, aulas on-line |
+| `planos.html` → `src/pages/planos.jsx` | Planos | Planos, FAQ |
+| `teste.html` → `src/pages/teste.jsx` | Teste de nível | Quiz, dicas de inglês |
+| `contato.html` → `src/pages/contato.jsx` | Contato | Mapa, formulário, FAQ |
 
-  ```bash
-  npm run build && npm run frames   # requer Playwright + Chromium
-  ```
+Para mudar uma seção de página, basta mover a linha correspondente (ex.: `<Faq />`) de um arquivo `src/pages/*.jsx` para outro.
+O menu fica em `nav` e os cartões da página inicial em `explore`, ambos em `src/content.js`.
+Na Vercel, `vercel.json` (`cleanUrls`) deixa os endereços sem `.html` (ex.: `/cursos`).
 
-- **prefers-reduced-motion:** o tour vira uma grade estática com 4 imagens e todas as animações são desativadas.
+## Tour virtual ("Entrando na escola")
+
+Sequência de 48 imagens geradas a partir de uma cena 3D (`src/three/SchoolScene.jsx`):
+`public/tour/frame-*.webp` (celular, retrato) e `public/tour/wide-*.webp` (computador, paisagem).
+A imagem muda conforme o visitante rola a página. Nenhum 3D roda no site, por isso é leve em qualquer aparelho.
+Se a cena mudar, gere as imagens de novo:
+
+```bash
+npm run frames   # requer Playwright + Chromium
+```
+
+Com "reduzir movimento" ativado no aparelho, o tour vira uma grade com 4 imagens e as animações são desligadas.
 
 ## Estrutura
 
 ```
+*.html                  ← uma por página (título e descrição para o Google)
 src/
   content.js            ← todo o conteúdo do site
-  App.jsx               ← ordem das seções
-  components/           ← menu, logo/beija-flor, botões, cursor, WhatsApp flutuante
-  sections/             ← seções (Hero, Experience, About, Learning, People, Offer, Info)
-  three/                ← cena 3D e texturas geradas em canvas
-  lib/                  ← WhatsApp, Lenis/GSAP e animações de entrada
-scripts/render-frames.mjs ← gera a sequência de imagens do tour para celular
+  pages/                ← quais seções aparecem em cada página
+  components/           ← menu, layout, logo/beija-flor, botões, WhatsApp flutuante
+  sections/             ← seções (Hero, Home, Experience, About, Learning, People, Offer, Info)
+  three/                ← cena 3D usada só para gerar as imagens do tour (capture.html)
+  lib/                  ← WhatsApp e animações de entrada
+scripts/render-frames.mjs ← gera as imagens do tour
 ```
 
 ## Desempenho
 
-Lighthouse (build de produção, servidor local): **Desempenho ~89 no celular e ~100 no desktop**,
-Acessibilidade 97, Boas práticas 100, SEO 100. Técnicas usadas: 3D e imagens do tour carregados só quando necessários,
-seções abaixo da dobra renderizadas em segundo plano, `content-visibility`, fontes sem bloqueio de renderização.
+Lighthouse (build de produção, servidor local): **Desempenho 99–100 no celular e 100 no computador**,
+Acessibilidade 96–97, Boas práticas 100, SEO 100. JavaScript da página inicial: ~32 kB compactado (antes ~470 kB + 3D).

@@ -20,16 +20,15 @@
 }
 
 @layer base {
-  html { scroll-behavior: auto; -webkit-tap-highlight-color: transparent; }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { @apply bg-cream text-navy font-sans antialiased; overflow-x: hidden; }
   h1, h2, h3, h4 { @apply font-display; }
   ::selection { background: #E0394A; color: #fff; }
   :focus-visible { outline: 3px solid #E0394A; outline-offset: 3px; border-radius: 6px; }
   section[id] { scroll-margin-top: 80px; }
   /* seções fora da tela não custam layout/pintura até se aproximarem */
-  main > section:not(#topo):not(#tour) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  main > section:not(#topo):not(#tour):not(.no-cv) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 }
 
 @utility text-gradient {
@@ -40,9 +39,7 @@
   background: linear-gradient(120deg, #1B2A5C 0%, #3B3FB6 38%, #6D4AFF 62%, #E0394A 100%);
 }
 @utility glass {
-  background: rgba(255, 255, 255, .72);
-  backdrop-filter: blur(16px) saturate(1.6);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  background: rgba(255, 255, 255, .96);
 }
 
 @layer components {
@@ -79,7 +76,7 @@
 }
 
 /* ---------- Beija-flor ---------- */
-.wing-flap { transform-origin: 104px 100px; animation: flap .09s ease-in-out infinite alternate; }
+.wing-flap { transform-origin: 104px 100px; animation: flap .14s ease-in-out infinite alternate; }
 @keyframes flap { from { transform: rotate(8deg) scaleY(1); } to { transform: rotate(-28deg) scaleY(.35); } }
 
 /* ---------- Palavras flutuantes ---------- */
@@ -106,11 +103,36 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* ---------- Cursor ---------- */
-@media (pointer: fine) { html.has-cursor, html.has-cursor * { cursor: none !important; } }
 
+/* ---------- Entradas (CSS puro) ---------- */
+html.reveal-ready [data-reveal]:not(.reveal-done),
+html.reveal-ready [data-stagger]:not(.reveal-done) > * {
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
 html.reveal-ready [data-reveal]:not(.is-in),
-html.reveal-ready [data-stagger]:not(.is-in) > * { opacity: 0; }
+html.reveal-ready [data-stagger]:not(.is-in) > * { opacity: 0; transform: translateY(40px); }
+html.reveal-ready [data-reveal="left"]:not(.is-in) { transform: translateX(-50px); }
+html.reveal-ready [data-reveal="right"]:not(.is-in) { transform: translateX(50px); }
+html.reveal-ready [data-reveal="zoom"]:not(.is-in) { transform: scale(.94); }
+
+/* brilhos de fundo: degradê radial no lugar de filtros blur (muito mais leve) */
+.glow { -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+
+/* animações do topo (substituem o GSAP) */
+@keyframes rise { from { opacity: .15; transform: translateY(40px) rotate(4deg); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes bird-fly {
+  0%   { transform: translate(-62vw, 140px) rotate(-8deg) scaleX(-1); }
+  28%  { transform: translate(-18vw, -150px) rotate(6deg) scaleX(-1); }
+  50%  { transform: translate(28vw, -70px) rotate(-4deg) scaleX(-1); }
+  58%  { transform: translate(30vw, -80px) rotate(0) scaleX(1); }
+  80%  { transform: translate(-6vw, 120px) rotate(8deg) scaleX(1); }
+  100% { transform: translate(-62vw, 140px) rotate(-8deg) scaleX(1); }
+}
+.bird-fly { animation: bird-fly 16s ease-in-out infinite; }
+.sig { clip-path: inset(0 100% 0 0); transition: clip-path 2.2s ease-in-out; }
+.is-in .sig, html:not(.reveal-ready) .sig { clip-path: inset(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

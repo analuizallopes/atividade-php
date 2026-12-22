@@ -53,10 +53,10 @@ export function Photo({ src, alt, label, emoji, caption, seed = 0, className = '
         <defs><pattern id={`dots${seed}`} width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" /></pattern></defs>
         <rect width="100%" height="100%" fill={`url(#dots${seed})`} />
       </svg>
-      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 glow" />
       <span className="relative flex flex-col items-center gap-3 font-display text-5xl font-extrabold text-white/90 drop-shadow">
         {emoji || initials || '🌸'}
-        {caption && <span className="rounded-full bg-white/15 px-4 py-1.5 font-sans text-xs font-semibold uppercase tracking-[.2em] backdrop-blur">{caption}</span>}
+        {caption && <span className="rounded-full bg-white/15 px-4 py-1.5 font-sans text-xs font-semibold uppercase tracking-[.2em]">{caption}</span>}
       </span>
     </div>
   )
