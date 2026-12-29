@@ -106,7 +106,7 @@ export const about = {
     enabled: true,
     eyebrow: 'Novidade 2027',
     title: 'Nossa nova sede própria',
-    text: 'A Bloom não aluga mais sala: estamos construindo a nossa própria escola, pensada do zero para as aulas. Um espaço novo, bonito e feito para os nossos alunos. As matrículas de 2027 já serão na nova sede!',
+    text: 'Agora a Bloom tem a sua própria escola, pensada do zero para as aulas. Um espaço novo, bonito e feito para os nossos alunos. As matrículas de 2027 já serão na nova sede!',
     cta: 'Quero garantir minha vaga em 2027',
     message: 'Olá, Bloom! Vi no site a novidade da nova sede e quero garantir minha vaga para 2027. 🌸',
     photo: '', // ✏️ coloque uma foto da obra ou da fachada, ex.: 'img/nova-sede.jpg'
