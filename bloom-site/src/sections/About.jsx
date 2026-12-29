@@ -58,15 +58,13 @@ export function About() {
       {about.partners.length > 0 && (
         <div className="mt-24" data-reveal>
           <p className="mb-6 text-center text-xs font-bold uppercase tracking-[.25em] text-navy/50">{about.partnersTitle}</p>
-          <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-            <div className="marquee flex w-max gap-5">
-              {[...about.partners, ...about.partners].map((p, i) => (
-                <div key={i} aria-hidden={i >= about.partners.length} className="flex h-20 min-w-56 items-center justify-center gap-3 rounded-2xl border border-navy/10 bg-white px-6 font-display font-extrabold text-navy/70">
-                  {p.logo ? <img src={p.logo} alt={p.name} className="max-h-12" loading="lazy" /> : <><span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy/5 text-lg">🏅</span>{p.name}</>}
-                </div>
-              ))}
-            </div>
-          </div>
+          <ul className="flex flex-wrap justify-center gap-5">
+            {about.partners.map((p) => (
+              <li key={p.name} className="flex h-20 min-w-56 items-center justify-center gap-3 rounded-2xl border border-navy/10 bg-white px-6 font-display font-extrabold text-navy/70">
+                {p.logo ? <img src={p.logo} alt={p.name} className="max-h-12" loading="lazy" /> : <><span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy/5 text-lg" aria-hidden="true">🏅</span>{p.name}</>}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </section>

@@ -37,34 +37,16 @@ export function Plans() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading eyebrow={plans.eyebrow} title={plans.title} />
         <PromoBar />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-          {plans.items.map((p) => (
-            <article key={p.name} className={`relative flex flex-col rounded-[2rem] p-7 transition-transform duration-500 hover:-translate-y-2 ${p.popular ? 'bg-navy text-white shadow-[0_30px_60px_-20px_rgba(27,42,92,.6)] ring-4 ring-rose lg:scale-105' : 'bg-cream ring-1 ring-navy/10'}`}>
-              {p.popular && <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-rose px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">⭐ Mais popular</span>}
-              <h3 className="text-2xl font-extrabold">{p.name}</h3>
-              <div className="mt-4 min-h-[3.5rem]">
-                {plans.showPrices ? (
-                  <p><span className="font-display text-4xl font-black">{p.price}</span><span className={p.popular ? 'text-white/60' : 'text-navy/50'}>{p.period}</span></p>
-                ) : (
-                  <p className={`font-display text-lg font-extrabold ${p.popular ? 'text-white' : 'text-navy'}`}>Consulte pelo WhatsApp</p>
-                )}
-              </div>
-              <ul className={`mt-4 space-y-2.5 text-sm ${p.popular ? 'text-white/85' : 'text-navy/75'}`}>
-                {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-rose" />{f}</li>)}
-              </ul>
-              <div className="mt-auto pt-7">
-                <WaButton message={`Olá! Quero saber os valores do plano ${p.name}.`} className={`btn w-full ${p.popular ? 'btn-primary' : 'btn-navy'}`}>Quero esse plano</WaButton>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-3" data-stagger>
+        <div className="grid gap-4 md:grid-cols-3" data-stagger>
           {plans.info.map((i) => (
             <div key={i.title} className="rounded-2xl border border-dashed border-navy/20 p-5">
               <h3 className="font-display font-extrabold">{i.title}</h3>
               <p className="mt-1 text-sm text-navy/70">{i.text}</p>
             </div>
           ))}
+        </div>
+        <div className="mt-10 text-center" data-reveal>
+          <WaButton message="Olá! Quero saber os valores dos cursos da Bloom." className="btn btn-primary !px-7 !py-4">Consultar valores no WhatsApp</WaButton>
         </div>
       </div>
     </section>

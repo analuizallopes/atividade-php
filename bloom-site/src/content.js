@@ -38,15 +38,15 @@ export const nav = [
   { label: 'Início', href: 'index.html' },
   { label: 'A Escola', href: 'escola.html' },
   { label: 'Cursos', href: 'cursos.html' },
-  { label: 'Planos', href: 'planos.html' },
+  { label: 'Valores', href: 'planos.html' },
   { label: 'Teste de nível', href: 'teste.html' },
   { label: 'Contato', href: 'contato.html' },
 ]
 
 export const pages = {
-  escola: { title: 'A Escola', subtitle: 'Faça o tour virtual, conheça nossa história, os diretores, os professores e os eventos da Bloom.' },
-  cursos: { title: 'Cursos e metodologia', subtitle: 'Inglês e espanhol para todas as idades: cursos, níveis, formatos de aula e como funciona uma aula na Bloom.' },
-  planos: { title: 'Planos e valores', subtitle: 'Escolha o plano ideal e tire suas dúvidas.' },
+  escola: { title: 'A Escola', subtitle: 'Conheça nossa história, os diretores e os professores da Bloom.' },
+  cursos: { title: 'Cursos', subtitle: 'Inglês e espanhol para todas as idades: cursos, níveis e formatos de aula.' },
+  planos: { title: 'Valores e pagamento', subtitle: 'Formas de pagamento, descontos e respostas para as dúvidas mais comuns.' },
   teste: { title: 'Teste de nível', subtitle: 'Descubra seu nível de inglês em 2 minutos e aprenda uma expressão nova por dia.' },
   contato: { title: 'Contato', subtitle: 'Venha nos visitar em Goiatuba ou fale com a gente pelo WhatsApp.' },
 }
@@ -55,12 +55,12 @@ export const explore = {
   eyebrow: 'Explore a Bloom',
   title: 'Tudo o que você precisa saber',
   items: [
-    { href: 'escola.html#tour', emoji: '🏫', title: 'Tour virtual', text: 'Entre na escola sem sair de casa: da fachada até a sala de aula.', image: 'tour/wide-024.webp' },
-    { href: 'cursos.html', emoji: '📚', title: 'Cursos e níveis', text: 'Kids, teens, adultos, conversação, intensivo e mais.' },
+    { href: 'escola.html', emoji: '🏫', title: 'A Escola', text: 'Nossa história, os diretores e o jeito Bloom de ensinar.' },
+    { href: 'cursos.html', emoji: '📚', title: 'Cursos e níveis', text: 'Kids, teens, adultos, conversação, viagens e mais.' },
     { href: 'teste.html', emoji: '🎯', title: 'Teste de nível', text: 'Descubra seu nível de inglês em 2 minutos.' },
-    { href: 'planos.html', emoji: '💳', title: 'Planos e valores', text: 'Planos, descontos e formas de pagamento.' },
+    { href: 'planos.html', emoji: '💳', title: 'Valores e pagamento', text: 'Formas de pagamento, descontos e dúvidas frequentes.' },
     { href: 'escola.html#professores', emoji: '👩‍🏫', title: 'Professores', text: 'Conheça quem vai te acompanhar nessa jornada.' },
-    { href: 'escola.html#eventos', emoji: '🎃', title: 'Eventos', text: 'Halloween, Thanksgiving, formaturas e muito mais.' },
+    { href: 'contato.html', emoji: '📍', title: 'Contato', text: 'Endereço, horários e WhatsApp. Venha nos visitar!' },
   ],
 }
 
@@ -115,19 +115,15 @@ export const about = {
   partnersTitle: 'Certificações e parcerias',
   partners: [
     // ✏️ TROCAR — use `logo: 'img/parceiros/x.png'` se tiver a imagem
-    { name: 'Cambridge English Prep', logo: '' },
-    { name: 'TOEFL Prep', logo: '' },
-    { name: 'IELTS Prep', logo: '' },
-    { name: 'DELE Prep', logo: '' },
+    { name: 'Cambridge', logo: '' },
     { name: 'Escolas parceiras', logo: '' },
-    { name: 'Empresas parceiras', logo: '' },
   ],
 }
 
 /* ---------- 5. DIRETORES ---------- */
 export const directors = {
   eyebrow: 'Nossos diretores',
-  names: ['Nome 1', 'Nome 2'], // ✏️ TROCAR
+  names: ['Amanda', 'Lucas'],
   photo: '', // ✏️ TROCAR — foto do casal, ex.: 'img/diretores.jpg'
   title: 'Um casal, um sonho e muitas histórias para contar',
   paragraphs: [
@@ -151,11 +147,11 @@ export const stats = [
 /* ---------- 7. CURSOS ---------- */
 // `whatsappMessage` é gerado automaticamente a partir do nome do curso.
 const baseCourses = (lang) => [
-  { id: 'kids', icon: '🧸', name: 'Kids', age: '4 a 10 anos', duration: '1 a 2 anos por nível', format: 'Presencial e on-line', text: `${lang} brincando: músicas, histórias e jogos.` },
-  { id: 'teens', icon: '🎧', name: 'Teens', age: '11 a 16 anos', duration: '6 meses por nível', format: 'Presencial e on-line', text: 'Séries, games e projetos que falam a língua deles.' },
-  { id: 'adultos', icon: '☕', name: 'Adultos', age: '17+ anos', duration: '6 meses por nível', format: 'Presencial e on-line', text: 'Do zero à fluência, no seu ritmo e com foco no dia a dia.' },
-  { id: 'conversacao', icon: '💬', name: 'Conversação', age: 'A partir de 15 anos', duration: 'Módulos de 3 meses', format: 'Presencial e on-line', text: 'Destrave a fala com temas reais e muita prática.' },
-  { id: 'intensivo', icon: '⚡', name: 'Intensivo', age: 'A partir de 15 anos', duration: '3 meses', format: 'Presencial e on-line', text: 'Para quem tem pressa: viagem, entrevista ou intercâmbio.' },
+  { id: 'kids', icon: '🧸', name: 'Kids', age: 'A partir de 3 anos', duration: '1 ano', format: 'Presencial e on-line', text: `${lang} brincando: músicas, histórias e jogos.` },
+  { id: 'teens', icon: '🎧', name: 'Teens', age: '11 a 16 anos', duration: '6 meses', format: 'Presencial e on-line', text: 'Séries, games e projetos que falam a língua deles.' },
+  { id: 'adultos', icon: '☕', name: 'Adultos', age: '17+ anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Do zero à fluência, no seu ritmo e com foco no dia a dia.' },
+  { id: 'conversacao', icon: '💬', name: 'Conversação', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Destrave a fala com temas reais e muita prática.' },
+  { id: 'viagens', icon: '✈️', name: 'Viagens', age: 'A partir de 15 anos', duration: '6 meses', format: 'Presencial e on-line', text: `Para quem tem viagem marcada: ${lang} prático para aeroporto, hotel, restaurante e passeios.` },
 ]
 export const courses = {
   eyebrow: 'Idiomas e cursos',
@@ -170,7 +166,7 @@ export const courses = {
       items: [
         ...baseCourses('Inglês'),
         // ✏️ CONFIRMAR — remova se não houver
-        { id: 'provas', icon: '🎓', name: 'Preparatório para provas', age: 'A partir de 15 anos', duration: '3 a 6 meses', format: 'Presencial e on-line', text: 'TOEFL, IELTS, Cambridge e ENEM com simulados e estratégias.' },
+        { id: 'provas', icon: '🎓', name: 'Preparatório para provas', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Cambridge e ENEM com simulados e estratégias.' },
         { id: 'negocios', icon: '💼', name: 'Inglês para negócios / In company', age: 'Profissionais', duration: 'Sob medida', format: 'Na empresa, presencial ou on-line', text: 'Reuniões, e-mails, apresentações e negociações.' },
       ],
     },
@@ -180,7 +176,7 @@ export const courses = {
       flag: '🇪🇸',
       items: [
         ...baseCourses('Espanhol'),
-        { id: 'provas', icon: '🎓', name: 'Preparatório DELE e ENEM', age: 'A partir de 15 anos', duration: '3 a 6 meses', format: 'Presencial e on-line', text: 'Simulados, gramática e estratégias de prova.' }, // ✏️ CONFIRMAR
+        { id: 'provas', icon: '🎓', name: 'Preparatório DELE e ENEM', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Simulados, gramática e estratégias de prova.' }, // ✏️ CONFIRMAR
       ],
     },
   ],
@@ -191,11 +187,10 @@ export const levels = {
   eyebrow: 'Níveis e certificado',
   title: 'Sua trilha até a fluência',
   steps: [
-    // ✏️ TROCAR — tempo médio de cada etapa
     { name: 'Iniciante', time: '6 meses', text: 'Primeiras palavras, apresentações e rotina.' },
     { name: 'Básico', time: '6 meses', text: 'Conversas simples, passado e futuro.' },
-    { name: 'Intermediário', time: '12 meses', text: 'Opiniões, histórias e situações de viagem.' },
-    { name: 'Avançado', time: '12 meses', text: 'Debates, textos complexos e vocabulário amplo.' },
+    { name: 'Intermediário', time: '6 meses', text: 'Opiniões, histórias e situações de viagem.' },
+    { name: 'Avançado', time: '6 meses', text: 'Debates, textos complexos e vocabulário amplo.' },
     { name: 'Fluente', time: '6 meses', text: 'Comunicação natural em qualquer contexto.' },
   ],
   certificate: 'Certificado ao final de cada nível', // ✏️ CONFIRMAR
@@ -303,20 +298,12 @@ export const quiz = {
 
 /* ---------- 16. PLANOS ---------- */
 export const plans = {
-  eyebrow: 'Planos e valores',
+  eyebrow: 'Valores e pagamento',
   title: 'Invista no seu futuro',
-  showPrices: false, // ✏️ true para exibir os valores abaixo; false mostra "Consulte pelo WhatsApp"
-  items: [
-    // ✏️ TROCAR
-    { name: 'Mensal', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material digital', 'Sem fidelidade'], popular: false },
-    { name: 'Semestral', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material incluso', 'Certificado do nível', '10% de desconto'], popular: false },
-    { name: 'Anual', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material incluso', 'Eventos exclusivos', '20% de desconto'], popular: true },
-    { name: 'Pacote de aulas', price: 'R$ 000', period: '/pacote', features: ['Aulas VIP avulsas', 'Horário flexível', 'Ideal para objetivos pontuais'], popular: false },
-  ],
   info: [
     { title: 'Taxa de matrícula', text: 'Consulte condições (isenção em promoções).' }, // ✏️ TROCAR
     { title: 'Descontos', text: 'Irmãos, indicação de amigos e pagamento à vista.' },
-    { title: 'Formas de pagamento', text: 'Pix, boleto, cartão de crédito e débito.' },
+    { title: 'Formas de pagamento', text: 'Pix, cartão de crédito e débito.' },
   ],
   promo: {
     enabled: true, // ✏️ CONFIRMAR
@@ -414,13 +401,13 @@ export const faq = {
   title: 'Ficou alguma dúvida?',
   items: [
     // ✏️ CONFIRMAR respostas
-    { q: 'Qual a idade mínima para começar?', a: 'Recebemos crianças a partir de 4 anos na turma Kids. Não há idade máxima: nunca é tarde para aprender!' },
-    { q: 'Quanto tempo dura o curso?', a: 'Cada nível dura em média de 6 a 12 meses. Do zero à fluência, a trilha completa leva em torno de 3 a 4 anos, dependendo da frequência e da dedicação.' },
+    { q: 'Qual a idade mínima para começar?', a: 'Recebemos crianças a partir de 3 anos na turma Kids. Não há idade máxima: nunca é tarde para aprender!' },
+    { q: 'Quanto tempo dura o curso?', a: 'Cada nível (Iniciante, Básico, Intermediário, Avançado e Fluente) dura 6 meses. A duração de cada curso aparece no cartão dele, na página Cursos.' },
     { q: 'Recebo certificado?', a: 'Sim! Você recebe um certificado ao concluir cada nível.' },
     { q: 'E se eu faltar? Tem reposição?', a: 'Sim. Avisando com antecedência, você agenda a reposição em outro horário disponível.' },
     { q: 'O material didático está incluso?', a: 'Depende do plano escolhido. Fale com a gente pelo WhatsApp para saber os detalhes.' },
     { q: 'Como funcionam as aulas on-line?', a: 'São aulas ao vivo, em turmas pequenas ou individuais, com o mesmo material, acompanhamento e certificado das aulas presenciais.' },
-    { q: 'Quais as formas de pagamento?', a: 'Pix, boleto, cartão de crédito e débito. Temos descontos para irmãos, indicação e pagamento à vista.' },
+    { q: 'Quais as formas de pagamento?', a: 'Pix, cartão de crédito e débito. Temos descontos para irmãos, indicação e pagamento à vista.' },
     { q: 'Como agendo a aula experimental?', a: 'É só clicar em qualquer botão “Aula grátis” do site e falar com a gente pelo WhatsApp. Fazemos um teste de nível rapidinho e marcamos sua aula.' },
   ],
 }
@@ -436,7 +423,7 @@ export const contact = {
   whatsappDisplay: '(64) 90000-0000', // ✏️ TROCAR
   email: 'contato@bloomlanguageschool.com.br', // ✏️ TROCAR (ou deixe '')
   formTitle: 'Quer que a gente te chame?',
-  courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Intensivo', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
+  courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Viagens', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
 }
 
 /* ---------- 24. RODAPÉ ---------- */
