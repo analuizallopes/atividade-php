@@ -202,8 +202,8 @@ export const formats = {
   title: 'Do seu jeito, no seu tempo',
   items: [
     // ✏️ TROCAR — números reais
-    { icon: '🏫', name: 'Presencial em grupo', students: 'até 8 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 21h · Sáb. manhã', highlight: false },
-    { icon: '💻', name: 'On-line ao vivo', students: 'até 6 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 7h às 22h', highlight: true },
+    { icon: '🏫', name: 'Presencial em grupo', students: 'até 8 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 12h e 13h às 19h', highlight: false },
+    { icon: '💻', name: 'On-line ao vivo', students: 'até 6 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 12h e 13h às 19h', highlight: true },
     { icon: '👑', name: 'Aula particular (VIP)', students: '1 aluno', duration: '60 min', perWeek: '1 a 3x por semana', schedule: 'Horário flexível, você escolhe', highlight: false },
   ],
 }
@@ -425,12 +425,12 @@ export const faq = {
 export const contact = {
   eyebrow: 'Localização e contato',
   title: 'Venha nos visitar',
-  address: 'Rua Exemplo, 123 – Centro, Goiatuba – GO, 75600-000', // ✏️ TROCAR
-  mapQuery: 'Goiatuba, GO', // ✏️ TROCAR — endereço completo para o mapa
-  hours: ['Seg. a sex.: 8h às 21h', 'Sábado: 8h às 12h'], // ✏️ TROCAR
+  address: 'Rua Tietê, 322 – Centro, Goiatuba – GO',
+  mapQuery: 'Rua Tietê, 322 - Centro, Goiatuba - GO', // endereço usado no mapa
+  hours: ['Seg. a sex.: 8h às 12h e 13h às 19h'],
   phone: '(64) 99338-1804',
   whatsappDisplay: '(64) 99338-1804',
-  email: 'contato@bloomlanguageschool.com.br', // ✏️ TROCAR (ou deixe '')
+  email: 'bloomenglishschool@outlook.com',
   formTitle: 'Quer que a gente te chame?',
   courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Viagens', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
 }
