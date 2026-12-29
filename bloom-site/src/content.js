@@ -27,7 +27,7 @@ export const site = {
              Preenchendo, todas as mensagens já chegam escritas no WhatsApp. */
 export const whatsapp = {
   link: 'https://wa.me/message/XBC3FMQ26SF4L1',
-  phone: '', // ✏️ TROCAR — ex.: '5564999999999'
+  phone: '5564993381804', // número com país (55) e DDD: faz as mensagens chegarem já escritas
   defaultMessage: 'Olá, Bloom! Vim pelo site e quero agendar minha aula experimental gratuita. 🌸',
 }
 
@@ -428,8 +428,8 @@ export const contact = {
   address: 'Rua Exemplo, 123 – Centro, Goiatuba – GO, 75600-000', // ✏️ TROCAR
   mapQuery: 'Goiatuba, GO', // ✏️ TROCAR — endereço completo para o mapa
   hours: ['Seg. a sex.: 8h às 21h', 'Sábado: 8h às 12h'], // ✏️ TROCAR
-  phone: '(64) 0000-0000', // ✏️ TROCAR
-  whatsappDisplay: '(64) 90000-0000', // ✏️ TROCAR
+  phone: '(64) 99338-1804',
+  whatsappDisplay: '(64) 99338-1804',
   email: 'contato@bloomlanguageschool.com.br', // ✏️ TROCAR (ou deixe '')
   formTitle: 'Quer que a gente te chame?',
   courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Viagens', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
