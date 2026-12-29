@@ -241,17 +241,15 @@ export const reasons = {
 
 /* ---------- 12. PROFESSORES ---------- */
 export const teachers = {
-  eyebrow: 'Nossos professores',
+  eyebrow: 'Nossas professoras',
   title: 'Gente apaixonada por ensinar',
-  hint: 'Passe o mouse (ou toque) para conhecer cada professor',
+  hint: 'Passe o mouse (ou toque) para conhecer cada professora',
   items: [
-    // ✏️ TROCAR — coloque o nome e o idioma de cada professora (da esquerda para a direita na foto do Teacher's Day).
-    // Os campos education (formação), abroad (experiência no exterior) e fun (curiosidade) são opcionais:
-    // se algum professor tiver esses dados, o cartão vira e mostra os detalhes.
-    { name: 'Professora 1', language: '', photo: 'img/professores/professora-1.webp', education: '', abroad: '', fun: '' },
-    { name: 'Professora 2', language: '', photo: 'img/professores/professora-2.webp', education: '', abroad: '', fun: '' },
-    { name: 'Professora 3', language: '', photo: 'img/professores/professora-3.webp', education: '', abroad: '', fun: '' },
-    { name: 'Professora 4', language: '', photo: 'img/professores/professora-4.webp', education: '', abroad: '', fun: '' },
+    // Opcional: education (formação), abroad (experiência no exterior) e fun (curiosidade) aparecem no verso do cartão.
+    { name: 'Mariana Martins', language: 'Inglês', photo: 'img/professores/professora-1.webp', education: '', abroad: '', fun: '' },
+    { name: 'Amanda Martins', language: 'Inglês e Espanhol', photo: 'img/professores/professora-2.webp', education: '', abroad: '', fun: '' },
+    { name: 'Laysa Fernandes', language: 'Inglês', photo: 'img/professores/professora-3.webp', education: '', abroad: '', fun: '' },
+    { name: 'Layane Rodrigues', language: 'Inglês', photo: 'img/professores/professora-4.webp', education: '', abroad: '', fun: '' },
   ],
 }
 

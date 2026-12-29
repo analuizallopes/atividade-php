@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { GraduationCap, Plane, Smile, RotateCcw, HeartHandshake, Check, ArrowRight } from 'lucide-react'
+import { GraduationCap, Plane, Smile, RotateCcw, MapPin, HeartHandshake, Check, ArrowRight } from 'lucide-react'
 import { teachers, inclusive, trial, quiz, whatsapp, friendDiscount } from '../content'
 import { Photo, SectionHeading, WaButton } from '../components/ui'
 import { Hummingbird } from '../components/brand'
@@ -9,10 +9,9 @@ export function Teachers() {
   return (
     <section id="professores" className="bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <SectionHeading eyebrow={teachers.eyebrow} title={teachers.title} subtitle={teachers.items.some((t) => t.education || t.abroad || t.fun) ? teachers.hint : undefined} />
+        <SectionHeading eyebrow={teachers.eyebrow} title={teachers.title} subtitle={teachers.hint} />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
           {teachers.items.map((t, i) => {
-            const details = t.education || t.abroad || t.fun
             const front = (
               <div className="relative h-full overflow-hidden rounded-[2rem] shadow-[0_25px_50px_-25px_rgba(27,42,92,.5)]">
                 <Photo src={t.photo} alt={`Foto de ${t.name}`} label={t.name} seed={i} className="object-top" />
@@ -22,7 +21,6 @@ export function Teachers() {
                 </div>
               </div>
             )
-            if (!details) return <li key={t.name + i} className="aspect-[3/4]">{front}</li>
             return (
               <li key={t.name + i}>
                 <button type="button" onClick={() => setFlipped(flipped === i ? null : i)} aria-pressed={flipped === i}
@@ -35,7 +33,8 @@ export function Teachers() {
                       {t.language && <span className="w-fit rounded-full bg-rose px-3 py-1 text-xs font-bold">{t.language}</span>}
                       <h3 className="mt-3 text-2xl font-extrabold">{t.name}</h3>
                       <ul className="mt-5 space-y-4 text-sm text-white/85">
-                        {t.education && <li className="flex gap-3"><GraduationCap className="h-5 w-5 shrink-0 text-rose" />{t.education}</li>}
+                        <li className="flex gap-3"><GraduationCap className="h-5 w-5 shrink-0 text-rose" />{t.education || `Professora de ${t.language.toLowerCase()} na Bloom`}</li>
+                        {!t.education && <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-rose" />Aulas presenciais em Goiatuba e on-line</li>}
                         {t.abroad && <li className="flex gap-3"><Plane className="h-5 w-5 shrink-0 text-rose" />{t.abroad}</li>}
                         {t.fun && <li className="flex gap-3"><Smile className="h-5 w-5 shrink-0 text-rose" /><span><b>Curiosidade:</b> {t.fun}</span></li>}
                       </ul>
