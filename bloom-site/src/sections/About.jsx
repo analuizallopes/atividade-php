@@ -1,16 +1,58 @@
-import { useEffect, useRef } from 'react'
-import { Quote, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Quote, Sparkles, X } from 'lucide-react'
 import { about, directors, stats } from '../content'
 import { Icon, Photo, SectionHeading, WaButton } from '../components/ui'
 import { Logo } from '../components/brand'
 import { onVisible, prefersReducedMotion } from '../lib/motion'
+
+const thumb = (src) => src.replace(/\.webp$/, '-p.webp')
+
+/** Grade de fotos do projeto da nova sede, com visualização ampliada. */
+function CampusGallery({ title, items }) {
+  const [open, setOpen] = useState(null)
+  const go = (d) => setOpen((o) => (o + d + items.length) % items.length)
+  useEffect(() => {
+    if (open === null) return
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(null); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
+    window.addEventListener('keydown', onKey)
+    document.documentElement.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); document.documentElement.style.overflow = '' }
+  }, [open])
+  return (
+    <div className="relative mx-auto mt-16 max-w-7xl px-5 sm:px-6">
+      <h3 className="text-center text-2xl font-extrabold sm:text-3xl" data-reveal>{title}</h3>
+      <p className="mt-2 text-center text-sm text-white/60" data-reveal>Imagens do projeto · toque para ampliar</p>
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-stagger>
+        {items.map((g, i) => (
+          <li key={g.src}>
+            <button type="button" onClick={() => setOpen(i)} className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
+              <img src={thumb(g.src)} alt={`Nova sede: ${g.caption}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/90 to-transparent p-3 pt-8 text-left text-sm font-bold">{g.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {open !== null && (
+        <div role="dialog" aria-modal="true" aria-label={items[open].caption} className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-900/95 p-4 animate-[fadeIn_.25s_ease_both]" onClick={() => setOpen(null)}>
+          <figure className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+            <img src={items[open].src} alt={`Nova sede: ${items[open].caption}`} className="max-h-[80vh] w-full rounded-2xl object-contain" />
+            <figcaption className="mt-3 text-center font-display font-bold">{items[open].caption} <span className="text-white/50">· {open + 1}/{items.length}</span></figcaption>
+          </figure>
+          <button type="button" aria-label="Fechar" onClick={() => setOpen(null)} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><X className="h-5 w-5" /></button>
+          <button type="button" aria-label="Foto anterior" onClick={(e) => { e.stopPropagation(); go(-1) }} className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><ChevronLeft className="h-6 w-6" /></button>
+          <button type="button" aria-label="Próxima foto" onClick={(e) => { e.stopPropagation(); go(1) }} className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><ChevronRight className="h-6 w-6" /></button>
+        </div>
+      )}
+    </div>
+  )
+}
 
 /** Destaque da nova sede própria (página inicial e A Escola). */
 export function NewCampus() {
   const c = about.newCampus
   if (!c?.enabled) return null
   return (
-    <section id="nova-sede" className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
+    <section id="nova-sede" className="no-cv relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
       <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-rose/30 glow" />
       <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet/30 glow" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
@@ -23,10 +65,11 @@ export function NewCampus() {
         <div className="relative" data-reveal="right">
           <div className="absolute -inset-3 rotate-[2deg] rounded-[2.5rem] bg-brand-gradient opacity-80" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl">
-            <Photo src={c.photo} alt="Nova sede da Bloom Language School em Goiatuba" emoji="🏗️" caption="Nova sede · 2027" seed={3} className="[&>span]:!text-7xl" />
+            <Photo src={c.photo} alt="Projeto da fachada da nova sede da Bloom Language School em Goiatuba" emoji="🏗️" caption="Nova sede · 2027" seed={3} className="[&>span]:!text-7xl" />
           </div>
         </div>
       </div>
+      {c.gallery?.length > 0 && <CampusGallery title={c.galleryTitle} items={c.gallery} />}
     </section>
   )
 }
