@@ -109,17 +109,15 @@ export const about = {
     text: 'Agora a Bloom tem a sua própria escola, pensada do zero para as aulas. Um espaço novo, bonito e feito para os nossos alunos. As matrículas de 2027 já serão na nova sede!',
     cta: 'Quero garantir minha vaga em 2027',
     message: 'Olá, Bloom! Vi no site a novidade da nova sede e quero garantir minha vaga para 2027. 🌸',
-    photo: 'img/nova-sede/recepcao.webp',
-    galleryTitle: 'Conheça o projeto da nova sede',
-    // Imagens do projeto. `src` = foto grande; a miniatura usa o mesmo nome com "-p".
+    // Fotos do carrossel (passam com as setinhas). A primeira aparece ao abrir a página.
     gallery: [
-      { src: 'img/nova-sede/fachada.webp', caption: 'Fachada' },
       { src: 'img/nova-sede/recepcao.webp', caption: 'Recepção' },
+      { src: 'img/nova-sede/fachada.webp', caption: 'Fachada' },
       { src: 'img/nova-sede/recepcao-2.webp', caption: 'Espaço de espera' },
       { src: 'img/nova-sede/corredor.webp', caption: 'Corredor' },
       { src: 'img/nova-sede/sala-londres.webp', caption: 'Sala temática de Londres' },
       { src: 'img/nova-sede/sala-colorida.webp', caption: 'Sala de aula' },
-      { src: 'img/nova-sede/auditorio.webp', caption: 'Auditório' },
+      { src: 'img/nova-sede/auditorio.webp', caption: 'Sala de cinema' },
       { src: 'img/nova-sede/direcao.webp', caption: 'Sala da direção' },
     ],
   },

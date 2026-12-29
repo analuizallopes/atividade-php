@@ -1,48 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Quote, Sparkles, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Quote, Sparkles } from 'lucide-react'
 import { about, directors, stats } from '../content'
 import { Icon, Photo, SectionHeading, WaButton } from '../components/ui'
 import { Logo } from '../components/brand'
 import { onVisible, prefersReducedMotion } from '../lib/motion'
 
-const thumb = (src) => src.replace(/\.webp$/, '-p.webp')
-
-/** Grade de fotos do projeto da nova sede, com visualização ampliada. */
-function CampusGallery({ title, items }) {
-  const [open, setOpen] = useState(null)
-  const go = (d) => setOpen((o) => (o + d + items.length) % items.length)
-  useEffect(() => {
-    if (open === null) return
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(null); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
-    window.addEventListener('keydown', onKey)
-    document.documentElement.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', onKey); document.documentElement.style.overflow = '' }
-  }, [open])
+/** Carrossel de fotos da nova sede: arraste para o lado ou use as setinhas. */
+function CampusCarousel({ items }) {
+  const track = useRef(null)
+  const [i, setI] = useState(0)
+  const goTo = (k) => {
+    const t = track.current
+    const n = (k + items.length) % items.length
+    t.scrollTo({ left: n * t.clientWidth, behavior: 'smooth' })
+  }
+  const onScroll = () => {
+    const t = track.current
+    const k = Math.round(t.scrollLeft / t.clientWidth)
+    if (k !== i) setI(k)
+  }
   return (
-    <div className="relative mx-auto mt-16 max-w-7xl px-5 sm:px-6">
-      <h3 className="text-center text-2xl font-extrabold sm:text-3xl" data-reveal>{title}</h3>
-      <p className="mt-2 text-center text-sm text-white/60" data-reveal>Imagens do projeto · toque para ampliar</p>
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-stagger>
-        {items.map((g, i) => (
-          <li key={g.src}>
-            <button type="button" onClick={() => setOpen(i)} className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl ring-1 ring-white/10">
-              <img src={thumb(g.src)} alt={`Nova sede: ${g.caption}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/90 to-transparent p-3 pt-8 text-left text-sm font-bold">{g.caption}</span>
-            </button>
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl" aria-roledescription="carrossel" aria-label="Fotos da nova sede">
+      <ul ref={track} onScroll={onScroll} className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto">
+        {items.map((g, k) => (
+          <li key={g.src} className="relative h-full w-full shrink-0 snap-center" aria-hidden={k !== i}>
+            <img src={k === 0 ? g.src : g.src.replace(/\.webp$/, '-p.webp')} srcSet={k === 0 ? undefined : `${g.src.replace(/\.webp$/, '-p.webp')} 640w, ${g.src} 1280w`} sizes="(min-width: 1024px) 600px, 100vw"
+              alt={`Nova sede da Bloom: ${g.caption}`} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" />
+            <span className="absolute bottom-4 left-4 rounded-full bg-navy-900/80 px-4 py-1.5 text-sm font-bold text-white">{g.caption}</span>
           </li>
         ))}
       </ul>
-      {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={items[open].caption} className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-900/95 p-4 animate-[fadeIn_.25s_ease_both]" onClick={() => setOpen(null)}>
-          <figure className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            <img src={items[open].src} alt={`Nova sede: ${items[open].caption}`} className="max-h-[80vh] w-full rounded-2xl object-contain" />
-            <figcaption className="mt-3 text-center font-display font-bold">{items[open].caption} <span className="text-white/50">· {open + 1}/{items.length}</span></figcaption>
-          </figure>
-          <button type="button" aria-label="Fechar" onClick={() => setOpen(null)} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><X className="h-5 w-5" /></button>
-          <button type="button" aria-label="Foto anterior" onClick={(e) => { e.stopPropagation(); go(-1) }} className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><ChevronLeft className="h-6 w-6" /></button>
-          <button type="button" aria-label="Próxima foto" onClick={(e) => { e.stopPropagation(); go(1) }} className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><ChevronRight className="h-6 w-6" /></button>
-        </div>
-      )}
+      <button type="button" aria-label="Foto anterior" onClick={() => goTo(i - 1)} className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-lg transition hover:bg-white"><ChevronLeft className="h-6 w-6" /></button>
+      <button type="button" aria-label="Próxima foto" onClick={() => goTo(i + 1)} className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-lg transition hover:bg-white"><ChevronRight className="h-6 w-6" /></button>
+      <div className="absolute bottom-5 right-4 flex gap-1.5">
+        {items.map((g, k) => <button key={g.src} type="button" aria-label={`Ver ${g.caption}`} onClick={() => goTo(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-6 bg-white' : 'w-2 bg-white/50'}`} />)}
+      </div>
     </div>
   )
 }
@@ -64,12 +56,9 @@ export function NewCampus() {
         </div>
         <div className="relative" data-reveal="right">
           <div className="absolute -inset-3 rotate-[2deg] rounded-[2.5rem] bg-brand-gradient opacity-80" />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl">
-            <Photo src={c.photo} alt="Projeto da fachada da nova sede da Bloom Language School em Goiatuba" emoji="🏗️" caption="Nova sede · 2027" seed={3} className="[&>span]:!text-7xl" />
-          </div>
+          <CampusCarousel items={c.gallery} />
         </div>
       </div>
-      {c.gallery?.length > 0 && <CampusGallery title={c.galleryTitle} items={c.gallery} />}
     </section>
   )
 }
