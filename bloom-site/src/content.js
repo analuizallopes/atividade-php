@@ -67,7 +67,7 @@ export const explore = {
 
 /* ---------- 2. HERO ---------- */
 export const hero = {
-  badge: 'Matrículas abertas · Aula experimental grátis',
+  badge: 'Matrículas 2027 abertas · Nova sede própria',
   titleBefore: 'Torne seu inglês',
   titleHighlight: 'fluente',
   titleAfter: 'na Bloom',
@@ -96,13 +96,22 @@ export const about = {
   intro:
     'A Bloom nasceu em Goiatuba com uma ideia simples: aprender um idioma pode e deve ser leve, divertido e transformador. Hoje recebemos alunos de todas as idades na nossa sede e em aulas on-line para todo o Brasil.', // ✏️ TROCAR
   timeline: [
-    // ✏️ TROCAR — anos e marcos reais
-    { year: '2019', title: 'A semente', text: 'Os diretores começam a dar aulas particulares e sonham com uma escola própria.' },
-    { year: '2020', title: 'Bloom on-line', text: 'Primeiras turmas on-line ao vivo, alcançando alunos de outras cidades.' },
-    { year: '2022', title: 'Sede própria', text: 'Inauguração da sede em Goiatuba, com salas temáticas e recepção acolhedora.' },
-    { year: '2024', title: 'Chega o espanhol', text: 'Ampliamos o portfólio com cursos de espanhol para todas as idades.' },
-    { year: 'Hoje', title: 'Florescendo', text: 'Centenas de alunos, eventos culturais e uma comunidade apaixonada por idiomas.' },
+    { year: '2020', title: 'O começo', text: 'A Bloom nasce com aulas on-line e presenciais, sempre em turmas reduzidas.' },
+    { year: '2022', title: 'Sala própria', text: 'A Bloom ganha sua sala, um espaço só para as aulas e para os alunos.' },
+    { year: '2025', title: 'Chega o espanhol', text: 'Ampliamos os cursos com espanhol para todas as idades.' },
+    { year: 'Hoje', title: 'Escola própria', text: 'A Bloom deixa de alugar sala e constrói a sua própria escola. As matrículas de 2027 já são na nova sede!', highlight: true },
   ],
+  // Destaque da nova sede (aparece na página inicial e na página A Escola)
+  newCampus: {
+    enabled: true,
+    eyebrow: 'Novidade 2027',
+    title: 'Nossa nova sede própria',
+    text: 'A Bloom não aluga mais sala: estamos construindo a nossa própria escola, pensada do zero para as aulas. Um espaço novo, bonito e feito para os nossos alunos. As matrículas de 2027 já serão na nova sede!',
+    cta: 'Quero garantir minha vaga em 2027',
+    message: 'Olá, Bloom! Vi no site a novidade da nova sede e quero garantir minha vaga para 2027. 🌸',
+    photo: '', // ✏️ coloque uma foto da obra ou da fachada, ex.: 'img/nova-sede.jpg'
+  },
+
   mission:
     'Ajudar cada aluno a se comunicar com confiança em outro idioma, de um jeito dinâmico, humano e cheio de significado.', // ✏️ TROCAR
   differentials: [

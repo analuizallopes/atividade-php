@@ -1,9 +1,35 @@
 import { useEffect, useRef } from 'react'
-import { Quote } from 'lucide-react'
+import { Quote, Sparkles } from 'lucide-react'
 import { about, directors, stats } from '../content'
-import { Icon, Photo, SectionHeading } from '../components/ui'
+import { Icon, Photo, SectionHeading, WaButton } from '../components/ui'
 import { Logo } from '../components/brand'
 import { onVisible, prefersReducedMotion } from '../lib/motion'
+
+/** Destaque da nova sede própria (página inicial e A Escola). */
+export function NewCampus() {
+  const c = about.newCampus
+  if (!c?.enabled) return null
+  return (
+    <section id="nova-sede" className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
+      <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-rose/30 glow" />
+      <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet/30 glow" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
+        <div data-reveal="left">
+          <span className="eyebrow !bg-rose !text-white"><Sparkles className="h-3.5 w-3.5" />{c.eyebrow}</span>
+          <h2 className="mt-4 text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">{c.title}</h2>
+          <p className="mt-5 max-w-xl text-lg text-white/80">{c.text}</p>
+          <WaButton message={c.message} className="btn btn-primary pulse-ring mt-8 !px-7 !py-4">{c.cta}</WaButton>
+        </div>
+        <div className="relative" data-reveal="right">
+          <div className="absolute -inset-3 rotate-[2deg] rounded-[2.5rem] bg-brand-gradient opacity-80" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl">
+            <Photo src={c.photo} alt="Nova sede da Bloom Language School em Goiatuba" emoji="🏗️" caption="Nova sede · 2027" seed={3} className="[&>span]:!text-7xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export function About() {
   return (
@@ -21,10 +47,11 @@ export function About() {
                 <span className={`absolute left-0 top-1 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[11px] font-black text-rose shadow-lg ring-4 ring-cream md:top-2 ${i % 2 ? 'md:-left-[22px]' : 'md:left-auto md:-right-[22px]'}`}>
                   <span className="h-3 w-3 rounded-full bg-rose" />
                 </span>
-                <div className="rounded-3xl bg-white p-6 shadow-[0_20px_50px_-25px_rgba(27,42,92,.35)] transition-transform duration-500 hover:-translate-y-1">
-                  <span className="font-display text-3xl font-black text-gradient">{m.year}</span>
+                <div className={`rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1 ${m.highlight ? 'bg-navy text-white shadow-[0_25px_60px_-20px_rgba(224,57,74,.6)] ring-4 ring-rose' : 'bg-white shadow-[0_20px_50px_-25px_rgba(27,42,92,.35)]'}`}>
+                  {m.highlight && <span className="mb-2 inline-block rounded-full bg-rose px-3 py-1 text-xs font-bold uppercase tracking-wider">Novidade</span>}
+                  <span className={`block font-display text-3xl font-black ${m.highlight ? 'text-white' : 'text-gradient'}`}>{m.year}</span>
                   <h3 className="mt-1 text-xl font-extrabold">{m.title}</h3>
-                  <p className="mt-2 text-navy/70">{m.text}</p>
+                  <p className={`mt-2 ${m.highlight ? 'text-white/85' : 'text-navy/70'}`}>{m.text}</p>
                 </div>
               </li>
             ))}
