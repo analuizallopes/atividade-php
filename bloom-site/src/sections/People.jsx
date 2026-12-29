@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GraduationCap, Plane, Smile, RotateCcw, HeartHandshake, Check, ArrowRight } from 'lucide-react'
-import { teachers, inclusive, trial, quiz, whatsapp } from '../content'
+import { teachers, inclusive, trial, quiz, whatsapp, friendDiscount } from '../content'
 import { Photo, SectionHeading, WaButton } from '../components/ui'
 import { Hummingbird } from '../components/brand'
 
@@ -75,7 +75,24 @@ export function Inclusive() {
   )
 }
 
-export function Trial() {
+/** Destaque: 2 amigos fecham juntos = 10% de desconto cada. */
+export function FriendDiscount({ className = '' }) {
+  if (!friendDiscount.enabled) return null
+  return (
+    <div className={`relative mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-[2rem] bg-white p-6 text-left text-navy shadow-2xl ring-4 ring-rose/60 sm:flex-row sm:p-8 ${className}`} data-reveal="zoom">
+      <span className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full bg-rose font-display text-white shadow-lg" aria-hidden="true">
+        <b className="text-2xl font-black leading-none">10%</b><span className="text-[10px] font-bold uppercase">cada</span>
+      </span>
+      <div className="grow text-center sm:text-left">
+        <h3 className="text-2xl font-extrabold">👯 {friendDiscount.title}</h3>
+        <p className="mt-1 text-navy/75">{friendDiscount.text}</p>
+      </div>
+      <WaButton message={friendDiscount.message} className="btn btn-primary shrink-0">{friendDiscount.cta}</WaButton>
+    </div>
+  )
+}
+
+export function Trial({ discount = true }) {
   return (
     <section id="aula-gratis" className="relative overflow-hidden bg-brand-gradient py-24 text-white sm:py-32">
       <div className="absolute inset-0 opacity-[.12]" style={{ backgroundImage: 'radial-gradient(#fff 1.5px, transparent 1.5px)', backgroundSize: '30px 30px' }} />
@@ -88,11 +105,13 @@ export function Trial() {
               <span className="font-display text-6xl font-black text-white/25">{i + 1}</span>
               <h3 className="mt-2 text-2xl font-extrabold">{s.title}</h3>
               <p className="mt-2 text-white/80">{s.text}</p>
+              {s.link && <a href={s.link.href} className="btn mt-5 bg-white !px-5 !py-2.5 text-navy">{s.link.label} <ArrowRight className="h-4 w-4" /></a>}
               {i < 2 && <ArrowRight className="absolute -right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 rounded-full bg-white p-2 text-rose shadow-lg md:block" />}
             </li>
           ))}
         </ol>
-        <div className="mt-14" data-reveal="zoom">
+        {discount && <FriendDiscount className="mt-10" />}
+        <div className="mt-12" data-reveal="zoom">
           <WaButton message={whatsapp.defaultMessage} className="btn pulse-ring bg-white !px-10 !py-5 !text-lg text-navy shadow-2xl [&>svg]:text-[#25D366]">{trial.cta}</WaButton>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, X, Wifi, Laptop, Headphones, Video, Sparkles, Quote } from 'lucide-react'
 import { plans, events, results, testimonials, online } from '../content'
 import { Photo, SectionHeading, Stars, WaButton } from '../components/ui'
+import { FriendDiscount } from './People'
 
 function useCountdown(endsAt) {
   const [left, setLeft] = useState(() => Math.max(0, new Date(endsAt) - Date.now()))
@@ -37,6 +38,7 @@ export function Plans() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading eyebrow={plans.eyebrow} title={plans.title} />
         <PromoBar />
+        <FriendDiscount className="mb-10" />
         <div className="grid gap-4 md:grid-cols-3" data-stagger>
           {plans.info.map((i) => (
             <div key={i.title} className="rounded-2xl border border-dashed border-navy/20 p-5">

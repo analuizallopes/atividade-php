@@ -8,5 +8,5 @@ mount('planos.html', <>
   <PageHero {...pages.planos} />
   <Plans />
   <Faq />
-  <Trial />
+  <Trial discount={false} />
 </>)

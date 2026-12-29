@@ -268,10 +268,19 @@ export const trial = {
   title: 'Experimente a Bloom sem pagar nada',
   steps: [
     { title: 'Chame no WhatsApp', text: 'Conte pra gente quem vai estudar e qual idioma.' },
-    { title: 'Faça o teste de nível', text: 'Rapidinho, para montarmos a aula certa pra você.' },
+    { title: 'Faça o teste de nível', text: 'Rapidinho, para montarmos a aula certa pra você.', link: { href: 'teste.html', label: 'Fazer o teste agora' } },
     { title: 'Venha para sua aula grátis', text: 'Presencial ou on-line, você escolhe.' },
   ],
   cta: 'Quero minha aula grátis',
+}
+
+/* Destaque do desconto para amigos (aparece na aula grátis e na página Valores) */
+export const friendDiscount = {
+  enabled: true,
+  title: 'Traga um amigo e ganhem 10% cada um',
+  text: 'Se 2 amigos fecham a matrícula juntos, cada um ganha 10% de desconto no pacote fechado.',
+  cta: 'Quero o desconto com meu amigo',
+  message: 'Olá, Bloom! Quero fechar a matrícula com um amigo e ganhar 10% de desconto cada um. 🌸',
 }
 
 /* ---------- 15. TESTE DE NÍVEL ---------- */
@@ -404,10 +413,8 @@ export const faq = {
     { q: 'Qual a idade mínima para começar?', a: 'Recebemos crianças a partir de 3 anos na turma Kids. Não há idade máxima: nunca é tarde para aprender!' },
     { q: 'Quanto tempo dura o curso?', a: 'Cada nível (Iniciante, Básico, Intermediário, Avançado e Fluente) dura 6 meses. A duração de cada curso aparece no cartão dele, na página Cursos.' },
     { q: 'Recebo certificado?', a: 'Sim! Você recebe um certificado ao concluir cada nível.' },
-    { q: 'E se eu faltar? Tem reposição?', a: 'Sim. Avisando com antecedência, você agenda a reposição em outro horário disponível.' },
-    { q: 'O material didático está incluso?', a: 'Depende do plano escolhido. Fale com a gente pelo WhatsApp para saber os detalhes.' },
     { q: 'Como funcionam as aulas on-line?', a: 'São aulas ao vivo, em turmas pequenas ou individuais, com o mesmo material, acompanhamento e certificado das aulas presenciais.' },
-    { q: 'Quais as formas de pagamento?', a: 'Pix, cartão de crédito e débito. Temos descontos para irmãos, indicação e pagamento à vista.' },
+    { q: 'Quais as formas de pagamento?', a: 'Pix, cartão de crédito e débito. E se você fechar a matrícula junto com um amigo, cada um ganha 10% de desconto no pacote fechado.' },
     { q: 'Como agendo a aula experimental?', a: 'É só clicar em qualquer botão “Aula grátis” do site e falar com a gente pelo WhatsApp. Fazemos um teste de nível rapidinho e marcamos sua aula.' },
   ],
 }
