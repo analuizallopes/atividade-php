@@ -245,11 +245,13 @@ export const teachers = {
   title: 'Gente apaixonada por ensinar',
   hint: 'Passe o mouse (ou toque) para conhecer cada professor',
   items: [
-    // ✏️ TROCAR — professores reais
-    { name: 'Professor(a) 1', language: 'Inglês', photo: '', education: 'Letras – Inglês · CELTA', abroad: 'Morou 1 ano no Canadá', fun: 'Já cantou karaokê em 5 idiomas.' },
-    { name: 'Professor(a) 2', language: 'Espanhol', photo: '', education: 'Letras – Espanhol · DELE C1', abroad: 'Intercâmbio em Buenos Aires', fun: 'Faz o melhor guacamole da escola.' },
-    { name: 'Professor(a) 3', language: 'Inglês Kids', photo: '', education: 'Pedagogia · TKT Cambridge', abroad: '', fun: 'Tem um fantoche para cada aluno.' },
-    { name: 'Professor(a) 4', language: 'Inglês e Negócios', photo: '', education: 'Administração · TOEFL 110', abroad: 'Trabalhou em Londres', fun: 'Coleciona canecas de cidades do mundo.' },
+    // ✏️ TROCAR — coloque o nome e o idioma de cada professora (da esquerda para a direita na foto do Teacher's Day).
+    // Os campos education (formação), abroad (experiência no exterior) e fun (curiosidade) são opcionais:
+    // se algum professor tiver esses dados, o cartão vira e mostra os detalhes.
+    { name: 'Professora 1', language: '', photo: 'img/professores/professora-1.webp', education: '', abroad: '', fun: '' },
+    { name: 'Professora 2', language: '', photo: 'img/professores/professora-2.webp', education: '', abroad: '', fun: '' },
+    { name: 'Professora 3', language: '', photo: 'img/professores/professora-3.webp', education: '', abroad: '', fun: '' },
+    { name: 'Professora 4', language: '', photo: 'img/professores/professora-4.webp', education: '', abroad: '', fun: '' },
   ],
 }
 
@@ -358,11 +360,13 @@ export const testimonials = {
   eyebrow: 'Depoimentos',
   title: 'Quem estuda, recomenda',
   items: [
-    // ✏️ TROCAR — use depoimentos reais (com autorização)
-    { name: 'Nome do aluno', role: 'Aluno(a) adulto', photo: '', stars: 5, text: 'Exemplo de depoimento: as aulas são leves e em poucos meses já me sentia seguro para conversar.' },
-    { name: 'Nome da mãe/pai', role: 'Mãe de aluno Kids', photo: '', stars: 5, text: 'Exemplo de depoimento: meu filho chega em casa cantando em inglês. O carinho dos professores faz toda a diferença.' },
-    { name: 'Nome do aluno', role: 'Aluno(a) teen', photo: '', stars: 5, text: 'Exemplo de depoimento: as aulas parecem um jogo, e eu nem percebo que estou estudando.' },
-    { name: 'Nome do aluno', role: 'Aluno(a) on-line', photo: '', stars: 5, text: 'Exemplo de depoimento: moro em outra cidade e as aulas on-line ao vivo são tão boas quanto presenciais.' },
+    // Mensagens reais recebidas pelo WhatsApp (dos stories de depoimentos do Instagram)
+    { name: 'Família do Arthur', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'O Arthur gosta muito da aula de inglês. É a aula preferida dele, as aulas são dinâmicas. Ele está se desenvolvendo bem, aprendendo bastante. Obrigada pela dedicação!' },
+    { name: 'Família da Ana Vitória', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'Gostaria de agradecer pelo seu trabalho com a Ana Vitória. Tenho percebido que ela tem desenvolvido muito bem no inglês e já consegue se virar em várias situações. Isso mostra o quanto seu ensino tem sido importante. Muito obrigada pelo cuidado e dedicação! 🥰' },
+    { name: 'Aluna Bloom', role: 'Aluna de inglês', emoji: '🎓', photo: '', text: 'Eu como aluna estou adorando, principalmente por ter muita conversação, era a parte que eu mais priorizava para realizar o curso. As aulas sempre têm alguma dinâmica diferente, atividades on-line interativas que fazem muita diferença pra mim, leitura... Estou satisfeita e aprendendo muito.' },
+    { name: 'Família da Vitória e do Davi', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'A Vitória é mais de falar, sempre após a aula fala o que está aprendendo. O Davi é mais fechado, mas outro dia estávamos junto com um amigo dele e ele estava falando a respeito. Tem gostado bastante! Até esse colega dele quer fazer o curso.' },
+    { name: 'Aluno(a) Bloom', role: 'Aluno(a) de inglês', emoji: '🎓', photo: '', text: 'Se pudesse, queria ter aula todos os dias! Aprender inglês é a realização de um sonho. E você é uma excelente professora. 🥰' },
+    { name: 'Família da Luísa', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'A Luísa gosta muito das aulas!' },
   ],
   videos: [
     // ✏️ opcional — IDs de vídeos do YouTube, ex.: { youtubeId: 'abc123', title: 'Depoimento da Ana' }

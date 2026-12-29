@@ -9,36 +9,43 @@ export function Teachers() {
   return (
     <section id="professores" className="bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <SectionHeading eyebrow={teachers.eyebrow} title={teachers.title} subtitle={teachers.hint} />
+        <SectionHeading eyebrow={teachers.eyebrow} title={teachers.title} subtitle={teachers.items.some((t) => t.education || t.abroad || t.fun) ? teachers.hint : undefined} />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-          {teachers.items.map((t, i) => (
-            <li key={t.name + i}>
-              <button type="button" onClick={() => setFlipped(flipped === i ? null : i)} aria-pressed={flipped === i}
-                aria-label={`${t.name}, professor(a) de ${t.language}. Toque para ver detalhes.`}
-                className={`flip block aspect-[3/4] w-full text-left ${flipped === i ? 'is-flipped' : ''}`}>
-                <div className="flip-inner">
-                  <div className="flip-face overflow-hidden rounded-[2rem] shadow-[0_25px_50px_-25px_rgba(27,42,92,.5)]">
-                    <Photo src={t.photo} alt={`Foto de ${t.name}`} label={t.name} seed={i} />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/90 to-transparent p-6 pt-16 text-white">
-                      <span className="rounded-full bg-rose px-3 py-1 text-xs font-bold">{t.language}</span>
-                      <h3 className="mt-2 text-2xl font-extrabold">{t.name}</h3>
+          {teachers.items.map((t, i) => {
+            const details = t.education || t.abroad || t.fun
+            const front = (
+              <div className="relative h-full overflow-hidden rounded-[2rem] shadow-[0_25px_50px_-25px_rgba(27,42,92,.5)]">
+                <Photo src={t.photo} alt={`Foto de ${t.name}`} label={t.name} seed={i} className="object-top" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/90 to-transparent p-6 pt-16 text-white">
+                  {t.language && <span className="rounded-full bg-rose px-3 py-1 text-xs font-bold">{t.language}</span>}
+                  <h3 className="mt-2 text-2xl font-extrabold">{t.name}</h3>
+                </div>
+              </div>
+            )
+            if (!details) return <li key={t.name + i} className="aspect-[3/4]">{front}</li>
+            return (
+              <li key={t.name + i}>
+                <button type="button" onClick={() => setFlipped(flipped === i ? null : i)} aria-pressed={flipped === i}
+                  aria-label={`${t.name}${t.language ? `, professor(a) de ${t.language}` : ''}. Toque para ver detalhes.`}
+                  className={`flip block aspect-[3/4] w-full text-left ${flipped === i ? 'is-flipped' : ''}`}>
+                  <div className="flip-inner">
+                    <div className="flip-face">{front}</div>
+                    <div className="flip-face flip-back flex flex-col overflow-hidden rounded-[2rem] bg-navy p-7 text-white">
+                      <Hummingbird className="absolute -right-6 -top-4 w-28 opacity-20" />
+                      {t.language && <span className="w-fit rounded-full bg-rose px-3 py-1 text-xs font-bold">{t.language}</span>}
+                      <h3 className="mt-3 text-2xl font-extrabold">{t.name}</h3>
+                      <ul className="mt-5 space-y-4 text-sm text-white/85">
+                        {t.education && <li className="flex gap-3"><GraduationCap className="h-5 w-5 shrink-0 text-rose" />{t.education}</li>}
+                        {t.abroad && <li className="flex gap-3"><Plane className="h-5 w-5 shrink-0 text-rose" />{t.abroad}</li>}
+                        {t.fun && <li className="flex gap-3"><Smile className="h-5 w-5 shrink-0 text-rose" /><span><b>Curiosidade:</b> {t.fun}</span></li>}
+                      </ul>
+                      <span className="mt-auto flex items-center gap-1.5 text-xs font-semibold text-white/50"><RotateCcw className="h-3.5 w-3.5" />Toque para voltar</span>
                     </div>
                   </div>
-                  <div className="flip-face flip-back flex flex-col overflow-hidden rounded-[2rem] bg-navy p-7 text-white">
-                    <Hummingbird className="absolute -right-6 -top-4 w-28 opacity-20" />
-                    <span className="w-fit rounded-full bg-rose px-3 py-1 text-xs font-bold">{t.language}</span>
-                    <h3 className="mt-3 text-2xl font-extrabold">{t.name}</h3>
-                    <ul className="mt-5 space-y-4 text-sm text-white/85">
-                      <li className="flex gap-3"><GraduationCap className="h-5 w-5 shrink-0 text-rose" />{t.education}</li>
-                      {t.abroad && <li className="flex gap-3"><Plane className="h-5 w-5 shrink-0 text-rose" />{t.abroad}</li>}
-                      <li className="flex gap-3"><Smile className="h-5 w-5 shrink-0 text-rose" /><span><b>Curiosidade:</b> {t.fun}</span></li>
-                    </ul>
-                    <span className="mt-auto flex items-center gap-1.5 text-xs font-semibold text-white/50"><RotateCcw className="h-3.5 w-3.5" />Toque para voltar</span>
-                  </div>
-                </div>
-              </button>
-            </li>
-          ))}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

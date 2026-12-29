@@ -172,10 +172,10 @@ export function Testimonials() {
               {items.map((t, k) => (
                 <figure key={k} aria-hidden={k !== i} className="relative w-full shrink-0 bg-cream p-8 sm:p-14">
                   <Quote className="absolute right-8 top-8 h-16 w-16 text-rose/15" />
-                  <Stars n={t.stars} />
+                  {t.stars > 0 && <Stars n={t.stars} />}
                   <blockquote className="mt-5 font-display text-xl font-bold leading-snug sm:text-3xl">“{t.text}”</blockquote>
                   <figcaption className="mt-8 flex items-center gap-4">
-                    <span className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-white"><Photo src={t.photo} alt={t.name} label={t.name} seed={k + 2} className="[&>span]:!text-lg" /></span>
+                    <span className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-white"><Photo src={t.photo} alt={t.name} label={t.name} emoji={t.emoji} seed={k + 2} className="[&>span]:!text-lg" /></span>
                     <span><b className="block font-display">{t.name}</b><span className="text-sm text-navy/60">{t.role}</span></span>
                   </figcaption>
                 </figure>
