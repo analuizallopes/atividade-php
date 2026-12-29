@@ -48,7 +48,7 @@ export function Logo({ size = 48, className = '', title = 'Bloom Language School
   )
 }
 
-export function Hummingbird({ className = '', style }) {
+export function Hummingbird({ className = "", style, flap = false }) {
   return (
     <svg viewBox="30 40 150 130" className={className} style={style} aria-hidden="true">
       <defs>
@@ -58,7 +58,7 @@ export function Hummingbird({ className = '', style }) {
           <stop offset="1" stopColor="#E0394A" />
         </linearGradient>
       </defs>
-      <BirdShape flap navy="url(#hb-grad)" accent="#E0394A" />
+      <BirdShape flap={flap} navy="url(#hb-grad)" accent="#E0394A" />
     </svg>
   )
 }

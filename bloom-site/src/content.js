@@ -27,22 +27,47 @@ export const site = {
              Preenchendo, todas as mensagens já chegam escritas no WhatsApp. */
 export const whatsapp = {
   link: 'https://wa.me/message/XBC3FMQ26SF4L1',
-  phone: '', // ✏️ TROCAR — ex.: '5564999999999'
+  phone: '5564993381804', // número com país (55) e DDD: faz as mensagens chegarem já escritas
   defaultMessage: 'Olá, Bloom! Vim pelo site e quero agendar minha aula experimental gratuita. 🌸',
 }
 
+/* ---------- PÁGINAS DO SITE ----------
+   O site é dividido em páginas leves. `nav` é o menu; `explore` são os cartões
+   da página inicial que levam para as outras páginas. */
 export const nav = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Cursos', href: '#cursos' },
-  { label: 'Professores', href: '#professores' },
-  { label: 'Planos', href: '#planos' },
-  { label: 'Depoimentos', href: '#depoimentos' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Início', href: 'index.html' },
+  { label: 'A Escola', href: 'escola.html' },
+  { label: 'Cursos', href: 'cursos.html' },
+  { label: 'Valores', href: 'planos.html' },
+  { label: 'Teste de nível', href: 'teste.html' },
+  { label: 'Contato', href: 'contato.html' },
 ]
+
+export const pages = {
+  escola: { title: 'A Escola', subtitle: 'Conheça nossa história, os diretores e os professores da Bloom.' },
+  cursos: { title: 'Cursos', subtitle: 'Inglês e espanhol para todas as idades: cursos, níveis e formatos de aula.' },
+  planos: { title: 'Valores e pagamento', subtitle: 'Formas de pagamento, descontos e respostas para as dúvidas mais comuns.' },
+  teste: { title: 'Teste de nível', subtitle: 'Descubra seu nível de inglês em 2 minutos e aprenda uma expressão nova por dia.' },
+  contato: { title: 'Contato', subtitle: 'Venha nos visitar em Goiatuba ou fale com a gente pelo WhatsApp.' },
+}
+
+export const explore = {
+  eyebrow: 'Explore a Bloom',
+  title: 'Tudo o que você precisa saber',
+  items: [
+    { href: 'escola.html', emoji: '🏫', title: 'A Escola', text: 'Nossa história, os diretores e o jeito Bloom de ensinar.' },
+    { href: 'cursos.html', emoji: '📚', title: 'Cursos e níveis', text: 'Kids, teens, adultos, conversação, viagens e mais.' },
+    { href: 'teste.html', emoji: '🎯', title: 'Teste de nível', text: 'Descubra seu nível de inglês em 2 minutos.' },
+    { href: 'planos.html', emoji: '💳', title: 'Valores e pagamento', text: 'Formas de pagamento, descontos e dúvidas frequentes.' },
+    { href: 'escola.html#professores', emoji: '👩‍🏫', title: 'Professores', text: 'Conheça quem vai te acompanhar nessa jornada.' },
+    { href: 'contato.html', emoji: '📍', title: 'Contato', text: 'Endereço, horários e WhatsApp. Venha nos visitar!' },
+  ],
+}
+
 
 /* ---------- 2. HERO ---------- */
 export const hero = {
-  badge: 'Matrículas abertas · Aula experimental grátis',
+  badge: 'Matrículas 2027 abertas · Nova sede própria',
   titleBefore: 'Torne seu inglês',
   titleHighlight: 'fluente',
   titleAfter: 'na Bloom',
@@ -71,13 +96,32 @@ export const about = {
   intro:
     'A Bloom nasceu em Goiatuba com uma ideia simples: aprender um idioma pode e deve ser leve, divertido e transformador. Hoje recebemos alunos de todas as idades na nossa sede e em aulas on-line para todo o Brasil.', // ✏️ TROCAR
   timeline: [
-    // ✏️ TROCAR — anos e marcos reais
-    { year: '2019', title: 'A semente', text: 'Os diretores começam a dar aulas particulares e sonham com uma escola própria.' },
-    { year: '2020', title: 'Bloom on-line', text: 'Primeiras turmas on-line ao vivo, alcançando alunos de outras cidades.' },
-    { year: '2022', title: 'Sede própria', text: 'Inauguração da sede em Goiatuba, com salas temáticas e recepção acolhedora.' },
-    { year: '2024', title: 'Chega o espanhol', text: 'Ampliamos o portfólio com cursos de espanhol para todas as idades.' },
-    { year: 'Hoje', title: 'Florescendo', text: 'Centenas de alunos, eventos culturais e uma comunidade apaixonada por idiomas.' },
+    { year: '2020', title: 'O começo', text: 'A Bloom nasce com aulas on-line e presenciais, sempre em turmas reduzidas.' },
+    { year: '2022', title: 'Sala própria', text: 'A Bloom ganha sua sala, um espaço só para as aulas e para os alunos.' },
+    { year: '2025', title: 'Chega o espanhol', text: 'Ampliamos os cursos com espanhol para todas as idades.' },
+    { year: 'Hoje', title: 'Escola própria', text: 'A Bloom deixa de alugar sala e constrói a sua própria escola. As matrículas de 2027 já são na nova sede!', highlight: true },
   ],
+  // Destaque da nova sede (aparece na página inicial e na página A Escola)
+  newCampus: {
+    enabled: true,
+    eyebrow: 'Novidade 2027',
+    title: 'Nossa nova sede própria',
+    text: 'Agora a Bloom tem a sua própria escola, pensada do zero para as aulas. Um espaço novo, bonito e feito para os nossos alunos. As matrículas de 2027 já serão na nova sede!',
+    cta: 'Quero garantir minha vaga em 2027',
+    message: 'Olá, Bloom! Vi no site a novidade da nova sede e quero garantir minha vaga para 2027. 🌸',
+    // Fotos do carrossel (passam com as setinhas). A primeira aparece ao abrir a página.
+    gallery: [
+      { src: 'img/nova-sede/recepcao.webp', caption: 'Recepção' },
+      { src: 'img/nova-sede/fachada.webp', caption: 'Fachada' },
+      { src: 'img/nova-sede/recepcao-2.webp', caption: 'Espaço de espera' },
+      { src: 'img/nova-sede/corredor.webp', caption: 'Corredor' },
+      { src: 'img/nova-sede/sala-londres.webp', caption: 'Sala temática de Londres' },
+      { src: 'img/nova-sede/sala-colorida.webp', caption: 'Sala de aula' },
+      { src: 'img/nova-sede/auditorio.webp', caption: 'Sala de cinema' },
+      { src: 'img/nova-sede/direcao.webp', caption: 'Sala da direção' },
+    ],
+  },
+
   mission:
     'Ajudar cada aluno a se comunicar com confiança em outro idioma, de um jeito dinâmico, humano e cheio de significado.', // ✏️ TROCAR
   differentials: [
@@ -90,19 +134,15 @@ export const about = {
   partnersTitle: 'Certificações e parcerias',
   partners: [
     // ✏️ TROCAR — use `logo: 'img/parceiros/x.png'` se tiver a imagem
-    { name: 'Cambridge English Prep', logo: '' },
-    { name: 'TOEFL Prep', logo: '' },
-    { name: 'IELTS Prep', logo: '' },
-    { name: 'DELE Prep', logo: '' },
+    { name: 'Cambridge', logo: '' },
     { name: 'Escolas parceiras', logo: '' },
-    { name: 'Empresas parceiras', logo: '' },
   ],
 }
 
 /* ---------- 5. DIRETORES ---------- */
 export const directors = {
   eyebrow: 'Nossos diretores',
-  names: ['Nome 1', 'Nome 2'], // ✏️ TROCAR
+  names: ['Amanda', 'Lucas'],
   photo: '', // ✏️ TROCAR — foto do casal, ex.: 'img/diretores.jpg'
   title: 'Um casal, um sonho e muitas histórias para contar',
   paragraphs: [
@@ -118,7 +158,7 @@ export const directors = {
 export const stats = [
   // ✏️ TROCAR — valores reais
   { value: 500, suffix: '+', label: 'alunos atendidos' },
-  { value: 6, suffix: '', label: 'anos de história' },
+  { value: 7, suffix: '', label: 'anos de história' },
   { value: 40, suffix: '+', label: 'turmas formadas' },
   { value: 98, suffix: '%', label: 'de satisfação' },
 ]
@@ -126,11 +166,11 @@ export const stats = [
 /* ---------- 7. CURSOS ---------- */
 // `whatsappMessage` é gerado automaticamente a partir do nome do curso.
 const baseCourses = (lang) => [
-  { id: 'kids', icon: '🧸', name: 'Kids', age: '4 a 10 anos', duration: '1 a 2 anos por nível', format: 'Presencial e on-line', text: `${lang} brincando: músicas, histórias e jogos.` },
-  { id: 'teens', icon: '🎧', name: 'Teens', age: '11 a 16 anos', duration: '6 meses por nível', format: 'Presencial e on-line', text: 'Séries, games e projetos que falam a língua deles.' },
-  { id: 'adultos', icon: '☕', name: 'Adultos', age: '17+ anos', duration: '6 meses por nível', format: 'Presencial e on-line', text: 'Do zero à fluência, no seu ritmo e com foco no dia a dia.' },
-  { id: 'conversacao', icon: '💬', name: 'Conversação', age: 'A partir de 15 anos', duration: 'Módulos de 3 meses', format: 'Presencial e on-line', text: 'Destrave a fala com temas reais e muita prática.' },
-  { id: 'intensivo', icon: '⚡', name: 'Intensivo', age: 'A partir de 15 anos', duration: '3 meses', format: 'Presencial e on-line', text: 'Para quem tem pressa: viagem, entrevista ou intercâmbio.' },
+  { id: 'kids', icon: '🧸', name: 'Kids', age: 'A partir de 3 anos', duration: '1 ano', format: 'Presencial e on-line', text: `${lang} brincando: músicas, histórias e jogos.` },
+  { id: 'teens', icon: '🎧', name: 'Teens', age: '11 a 16 anos', duration: '6 meses', format: 'Presencial e on-line', text: 'Séries, games e projetos que falam a língua deles.' },
+  { id: 'adultos', icon: '☕', name: 'Adultos', age: '17+ anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Do zero à fluência, no seu ritmo e com foco no dia a dia.' },
+  { id: 'conversacao', icon: '💬', name: 'Conversação', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Destrave a fala com temas reais e muita prática.' },
+  { id: 'viagens', icon: '✈️', name: 'Viagens', age: 'A partir de 15 anos', duration: '6 meses', format: 'Presencial e on-line', text: `Para quem tem viagem marcada: ${lang} prático para aeroporto, hotel, restaurante e passeios.` },
 ]
 export const courses = {
   eyebrow: 'Idiomas e cursos',
@@ -145,7 +185,7 @@ export const courses = {
       items: [
         ...baseCourses('Inglês'),
         // ✏️ CONFIRMAR — remova se não houver
-        { id: 'provas', icon: '🎓', name: 'Preparatório para provas', age: 'A partir de 15 anos', duration: '3 a 6 meses', format: 'Presencial e on-line', text: 'TOEFL, IELTS, Cambridge e ENEM com simulados e estratégias.' },
+        { id: 'provas', icon: '🎓', name: 'Preparatório para provas', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Cambridge e ENEM com simulados e estratégias.' },
         { id: 'negocios', icon: '💼', name: 'Inglês para negócios / In company', age: 'Profissionais', duration: 'Sob medida', format: 'Na empresa, presencial ou on-line', text: 'Reuniões, e-mails, apresentações e negociações.' },
       ],
     },
@@ -155,7 +195,7 @@ export const courses = {
       flag: '🇪🇸',
       items: [
         ...baseCourses('Espanhol'),
-        { id: 'provas', icon: '🎓', name: 'Preparatório DELE e ENEM', age: 'A partir de 15 anos', duration: '3 a 6 meses', format: 'Presencial e on-line', text: 'Simulados, gramática e estratégias de prova.' }, // ✏️ CONFIRMAR
+        { id: 'provas', icon: '🎓', name: 'Preparatório DELE e ENEM', age: 'A partir de 15 anos', duration: '1 ano', format: 'Presencial e on-line', text: 'Simulados, gramática e estratégias de prova.' }, // ✏️ CONFIRMAR
       ],
     },
   ],
@@ -166,11 +206,10 @@ export const levels = {
   eyebrow: 'Níveis e certificado',
   title: 'Sua trilha até a fluência',
   steps: [
-    // ✏️ TROCAR — tempo médio de cada etapa
     { name: 'Iniciante', time: '6 meses', text: 'Primeiras palavras, apresentações e rotina.' },
     { name: 'Básico', time: '6 meses', text: 'Conversas simples, passado e futuro.' },
-    { name: 'Intermediário', time: '12 meses', text: 'Opiniões, histórias e situações de viagem.' },
-    { name: 'Avançado', time: '12 meses', text: 'Debates, textos complexos e vocabulário amplo.' },
+    { name: 'Intermediário', time: '6 meses', text: 'Opiniões, histórias e situações de viagem.' },
+    { name: 'Avançado', time: '6 meses', text: 'Debates, textos complexos e vocabulário amplo.' },
     { name: 'Fluente', time: '6 meses', text: 'Comunicação natural em qualquer contexto.' },
   ],
   certificate: 'Certificado ao final de cada nível', // ✏️ CONFIRMAR
@@ -182,8 +221,8 @@ export const formats = {
   title: 'Do seu jeito, no seu tempo',
   items: [
     // ✏️ TROCAR — números reais
-    { icon: '🏫', name: 'Presencial em grupo', students: 'até 8 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 21h · Sáb. manhã', highlight: false },
-    { icon: '💻', name: 'On-line ao vivo', students: 'até 6 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 7h às 22h', highlight: true },
+    { icon: '🏫', name: 'Presencial em grupo', students: 'até 8 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 12h e 13h às 19h', highlight: false },
+    { icon: '💻', name: 'On-line ao vivo', students: 'até 6 alunos', duration: '60 min', perWeek: '2x por semana', schedule: 'Seg. a sex., 8h às 12h e 13h às 19h', highlight: true },
     { icon: '👑', name: 'Aula particular (VIP)', students: '1 aluno', duration: '60 min', perWeek: '1 a 3x por semana', schedule: 'Horário flexível, você escolhe', highlight: false },
   ],
 }
@@ -221,15 +260,15 @@ export const reasons = {
 
 /* ---------- 12. PROFESSORES ---------- */
 export const teachers = {
-  eyebrow: 'Nossos professores',
+  eyebrow: 'Nossas professoras',
   title: 'Gente apaixonada por ensinar',
-  hint: 'Passe o mouse (ou toque) para conhecer cada professor',
+  hint: 'Passe o mouse (ou toque) para conhecer cada professora',
   items: [
-    // ✏️ TROCAR — professores reais
-    { name: 'Professor(a) 1', language: 'Inglês', photo: '', education: 'Letras – Inglês · CELTA', abroad: 'Morou 1 ano no Canadá', fun: 'Já cantou karaokê em 5 idiomas.' },
-    { name: 'Professor(a) 2', language: 'Espanhol', photo: '', education: 'Letras – Espanhol · DELE C1', abroad: 'Intercâmbio em Buenos Aires', fun: 'Faz o melhor guacamole da escola.' },
-    { name: 'Professor(a) 3', language: 'Inglês Kids', photo: '', education: 'Pedagogia · TKT Cambridge', abroad: '', fun: 'Tem um fantoche para cada aluno.' },
-    { name: 'Professor(a) 4', language: 'Inglês e Negócios', photo: '', education: 'Administração · TOEFL 110', abroad: 'Trabalhou em Londres', fun: 'Coleciona canecas de cidades do mundo.' },
+    // Opcional: education (formação), abroad (experiência no exterior) e fun (curiosidade) aparecem no verso do cartão.
+    { name: 'Mariana Martins', language: 'Inglês', photo: 'img/professores/professora-1.webp', education: '', abroad: '', fun: '' },
+    { name: 'Amanda Martins', language: 'Inglês e Espanhol', photo: 'img/professores/professora-2.webp', education: '', abroad: '', fun: '' },
+    { name: 'Laysa Fernandes', language: 'Inglês', photo: 'img/professores/professora-3.webp', education: '', abroad: '', fun: '' },
+    { name: 'Layane Rodrigues', language: 'Inglês', photo: 'img/professores/professora-4.webp', education: '', abroad: '', fun: '' },
   ],
 }
 
@@ -248,10 +287,19 @@ export const trial = {
   title: 'Experimente a Bloom sem pagar nada',
   steps: [
     { title: 'Chame no WhatsApp', text: 'Conte pra gente quem vai estudar e qual idioma.' },
-    { title: 'Faça o teste de nível', text: 'Rapidinho, para montarmos a aula certa pra você.' },
+    { title: 'Faça o teste de nível', text: 'Rapidinho, para montarmos a aula certa pra você.', link: { href: 'teste.html', label: 'Fazer o teste agora' } },
     { title: 'Venha para sua aula grátis', text: 'Presencial ou on-line, você escolhe.' },
   ],
   cta: 'Quero minha aula grátis',
+}
+
+/* Destaque do desconto para amigos (aparece na aula grátis e na página Valores) */
+export const friendDiscount = {
+  enabled: true,
+  title: 'Traga um amigo e ganhem 10% cada um',
+  text: 'Se 2 amigos fecham a matrícula juntos, cada um ganha 10% de desconto no pacote fechado.',
+  cta: 'Quero o desconto com meu amigo',
+  message: 'Olá, Bloom! Quero fechar a matrícula com um amigo e ganhar 10% de desconto cada um. 🌸',
 }
 
 /* ---------- 15. TESTE DE NÍVEL ---------- */
@@ -278,20 +326,12 @@ export const quiz = {
 
 /* ---------- 16. PLANOS ---------- */
 export const plans = {
-  eyebrow: 'Planos e valores',
+  eyebrow: 'Valores e pagamento',
   title: 'Invista no seu futuro',
-  showPrices: false, // ✏️ true para exibir os valores abaixo; false mostra "Consulte pelo WhatsApp"
-  items: [
-    // ✏️ TROCAR
-    { name: 'Mensal', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material digital', 'Sem fidelidade'], popular: false },
-    { name: 'Semestral', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material incluso', 'Certificado do nível', '10% de desconto'], popular: false },
-    { name: 'Anual', price: 'R$ 000', period: '/mês', features: ['2 aulas por semana', 'Material incluso', 'Eventos exclusivos', '20% de desconto'], popular: true },
-    { name: 'Pacote de aulas', price: 'R$ 000', period: '/pacote', features: ['Aulas VIP avulsas', 'Horário flexível', 'Ideal para objetivos pontuais'], popular: false },
-  ],
   info: [
     { title: 'Taxa de matrícula', text: 'Consulte condições (isenção em promoções).' }, // ✏️ TROCAR
     { title: 'Descontos', text: 'Irmãos, indicação de amigos e pagamento à vista.' },
-    { title: 'Formas de pagamento', text: 'Pix, boleto, cartão de crédito e débito.' },
+    { title: 'Formas de pagamento', text: 'Pix, cartão de crédito e débito.' },
   ],
   promo: {
     enabled: true, // ✏️ CONFIRMAR
@@ -337,11 +377,13 @@ export const testimonials = {
   eyebrow: 'Depoimentos',
   title: 'Quem estuda, recomenda',
   items: [
-    // ✏️ TROCAR — use depoimentos reais (com autorização)
-    { name: 'Nome do aluno', role: 'Aluno(a) adulto', photo: '', stars: 5, text: 'Exemplo de depoimento: as aulas são leves e em poucos meses já me sentia seguro para conversar.' },
-    { name: 'Nome da mãe/pai', role: 'Mãe de aluno Kids', photo: '', stars: 5, text: 'Exemplo de depoimento: meu filho chega em casa cantando em inglês. O carinho dos professores faz toda a diferença.' },
-    { name: 'Nome do aluno', role: 'Aluno(a) teen', photo: '', stars: 5, text: 'Exemplo de depoimento: as aulas parecem um jogo, e eu nem percebo que estou estudando.' },
-    { name: 'Nome do aluno', role: 'Aluno(a) on-line', photo: '', stars: 5, text: 'Exemplo de depoimento: moro em outra cidade e as aulas on-line ao vivo são tão boas quanto presenciais.' },
+    // Mensagens reais recebidas pelo WhatsApp (dos stories de depoimentos do Instagram)
+    { name: 'Família do Arthur', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'O Arthur gosta muito da aula de inglês. É a aula preferida dele, as aulas são dinâmicas. Ele está se desenvolvendo bem, aprendendo bastante. Obrigada pela dedicação!' },
+    { name: 'Família da Ana Vitória', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'Gostaria de agradecer pelo seu trabalho com a Ana Vitória. Tenho percebido que ela tem desenvolvido muito bem no inglês e já consegue se virar em várias situações. Isso mostra o quanto seu ensino tem sido importante. Muito obrigada pelo cuidado e dedicação! 🥰' },
+    { name: 'Aluna Bloom', role: 'Aluna de inglês', emoji: '🎓', photo: '', text: 'Eu como aluna estou adorando, principalmente por ter muita conversação, era a parte que eu mais priorizava para realizar o curso. As aulas sempre têm alguma dinâmica diferente, atividades on-line interativas que fazem muita diferença pra mim, leitura... Estou satisfeita e aprendendo muito.' },
+    { name: 'Família da Vitória e do Davi', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'A Vitória é mais de falar, sempre após a aula fala o que está aprendendo. O Davi é mais fechado, mas outro dia estávamos junto com um amigo dele e ele estava falando a respeito. Tem gostado bastante! Até esse colega dele quer fazer o curso.' },
+    { name: 'Aluno(a) Bloom', role: 'Aluno(a) de inglês', emoji: '🎓', photo: '', text: 'Se pudesse, queria ter aula todos os dias! Aprender inglês é a realização de um sonho. E você é uma excelente professora. 🥰' },
+    { name: 'Família da Luísa', role: 'Responsável', emoji: '👨‍👩‍👧', photo: '', text: 'A Luísa gosta muito das aulas!' },
   ],
   videos: [
     // ✏️ opcional — IDs de vídeos do YouTube, ex.: { youtubeId: 'abc123', title: 'Depoimento da Ana' }
@@ -389,13 +431,11 @@ export const faq = {
   title: 'Ficou alguma dúvida?',
   items: [
     // ✏️ CONFIRMAR respostas
-    { q: 'Qual a idade mínima para começar?', a: 'Recebemos crianças a partir de 4 anos na turma Kids. Não há idade máxima: nunca é tarde para aprender!' },
-    { q: 'Quanto tempo dura o curso?', a: 'Cada nível dura em média de 6 a 12 meses. Do zero à fluência, a trilha completa leva em torno de 3 a 4 anos, dependendo da frequência e da dedicação.' },
+    { q: 'Qual a idade mínima para começar?', a: 'Recebemos crianças a partir de 3 anos na turma Kids. Não há idade máxima: nunca é tarde para aprender!' },
+    { q: 'Quanto tempo dura o curso?', a: 'Cada nível (Iniciante, Básico, Intermediário, Avançado e Fluente) dura 6 meses. A duração de cada curso aparece no cartão dele, na página Cursos.' },
     { q: 'Recebo certificado?', a: 'Sim! Você recebe um certificado ao concluir cada nível.' },
-    { q: 'E se eu faltar? Tem reposição?', a: 'Sim. Avisando com antecedência, você agenda a reposição em outro horário disponível.' },
-    { q: 'O material didático está incluso?', a: 'Depende do plano escolhido. Fale com a gente pelo WhatsApp para saber os detalhes.' },
     { q: 'Como funcionam as aulas on-line?', a: 'São aulas ao vivo, em turmas pequenas ou individuais, com o mesmo material, acompanhamento e certificado das aulas presenciais.' },
-    { q: 'Quais as formas de pagamento?', a: 'Pix, boleto, cartão de crédito e débito. Temos descontos para irmãos, indicação e pagamento à vista.' },
+    { q: 'Quais as formas de pagamento?', a: 'Pix, cartão de crédito e débito. E se você fechar a matrícula junto com um amigo, cada um ganha 10% de desconto no pacote fechado.' },
     { q: 'Como agendo a aula experimental?', a: 'É só clicar em qualquer botão “Aula grátis” do site e falar com a gente pelo WhatsApp. Fazemos um teste de nível rapidinho e marcamos sua aula.' },
   ],
 }
@@ -404,14 +444,14 @@ export const faq = {
 export const contact = {
   eyebrow: 'Localização e contato',
   title: 'Venha nos visitar',
-  address: 'Rua Exemplo, 123 – Centro, Goiatuba – GO, 75600-000', // ✏️ TROCAR
-  mapQuery: 'Goiatuba, GO', // ✏️ TROCAR — endereço completo para o mapa
-  hours: ['Seg. a sex.: 8h às 21h', 'Sábado: 8h às 12h'], // ✏️ TROCAR
-  phone: '(64) 0000-0000', // ✏️ TROCAR
-  whatsappDisplay: '(64) 90000-0000', // ✏️ TROCAR
-  email: 'contato@bloomlanguageschool.com.br', // ✏️ TROCAR (ou deixe '')
+  address: 'Rua Tietê, 322 – Centro, Goiatuba – GO',
+  mapQuery: 'Rua Tietê, 322 - Centro, Goiatuba - GO', // endereço usado no mapa
+  hours: ['Seg. a sex.: 8h às 12h e 13h às 19h'],
+  phone: '(64) 99338-1804',
+  whatsappDisplay: '(64) 99338-1804',
+  email: 'bloomenglishschool@outlook.com',
   formTitle: 'Quer que a gente te chame?',
-  courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Intensivo', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
+  courseOptions: ['Inglês Kids', 'Inglês Teens', 'Inglês Adultos', 'Conversação', 'Viagens', 'Preparatório', 'Inglês para negócios', 'Espanhol', 'Ainda não sei'],
 }
 
 /* ---------- 24. RODAPÉ ---------- */

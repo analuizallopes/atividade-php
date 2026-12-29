@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, X, Wifi, Laptop, Headphones, Video, Sparkles, Quote } from 'lucide-react'
 import { plans, events, results, testimonials, online } from '../content'
 import { Photo, SectionHeading, Stars, WaButton } from '../components/ui'
+import { FriendDiscount } from './People'
 
 function useCountdown(endsAt) {
   const [left, setLeft] = useState(() => Math.max(0, new Date(endsAt) - Date.now()))
@@ -21,7 +22,7 @@ function PromoBar() {
       <p className="flex items-center gap-2 text-center font-display font-extrabold sm:text-left"><Sparkles className="h-5 w-5 shrink-0" />{plans.promo.text}</p>
       <div className="flex gap-2" aria-label="Tempo restante da promoção">
         {[['d', 'dias'], ['h', 'horas'], ['m', 'min'], ['s', 'seg']].map(([k, l]) => (
-          <div key={k} className="min-w-14 rounded-xl bg-white/15 px-2 py-1.5 text-center backdrop-blur">
+          <div key={k} className="min-w-14 rounded-xl bg-white/15 px-2 py-1.5 text-center">
             <span className="block font-display text-2xl font-black tabular-nums">{String(c[k]).padStart(2, '0')}</span>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-white/75">{l}</span>
           </div>
@@ -37,34 +38,17 @@ export function Plans() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading eyebrow={plans.eyebrow} title={plans.title} />
         <PromoBar />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-          {plans.items.map((p) => (
-            <article key={p.name} className={`relative flex flex-col rounded-[2rem] p-7 transition-transform duration-500 hover:-translate-y-2 ${p.popular ? 'bg-navy text-white shadow-[0_30px_60px_-20px_rgba(27,42,92,.6)] ring-4 ring-rose lg:scale-105' : 'bg-cream ring-1 ring-navy/10'}`}>
-              {p.popular && <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-rose px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">⭐ Mais popular</span>}
-              <h3 className="text-2xl font-extrabold">{p.name}</h3>
-              <div className="mt-4 min-h-[3.5rem]">
-                {plans.showPrices ? (
-                  <p><span className="font-display text-4xl font-black">{p.price}</span><span className={p.popular ? 'text-white/60' : 'text-navy/50'}>{p.period}</span></p>
-                ) : (
-                  <p className={`font-display text-lg font-extrabold ${p.popular ? 'text-white' : 'text-navy'}`}>Consulte pelo WhatsApp</p>
-                )}
-              </div>
-              <ul className={`mt-4 space-y-2.5 text-sm ${p.popular ? 'text-white/85' : 'text-navy/75'}`}>
-                {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-rose" />{f}</li>)}
-              </ul>
-              <div className="mt-auto pt-7">
-                <WaButton message={`Olá! Quero saber os valores do plano ${p.name}.`} className={`btn w-full ${p.popular ? 'btn-primary' : 'btn-navy'}`}>Quero esse plano</WaButton>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-3" data-stagger>
+        <FriendDiscount className="mb-10" />
+        <div className="grid gap-4 md:grid-cols-3" data-stagger>
           {plans.info.map((i) => (
             <div key={i.title} className="rounded-2xl border border-dashed border-navy/20 p-5">
               <h3 className="font-display font-extrabold">{i.title}</h3>
               <p className="mt-1 text-sm text-navy/70">{i.text}</p>
             </div>
           ))}
+        </div>
+        <div className="mt-10 text-center" data-reveal>
+          <WaButton message="Olá! Quero saber os valores dos cursos da Bloom." className="btn btn-primary !px-7 !py-4">Consultar valores no WhatsApp</WaButton>
         </div>
       </div>
     </section>
@@ -135,7 +119,7 @@ export function Events() {
       </div>
 
       {open !== null && list[open] && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-900/90 p-4 backdrop-blur-md animate-[fadeIn_.3s_ease]" role="dialog" aria-modal="true" aria-label={list[open].title} onClick={() => setOpen(null)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-900/90 p-4 animate-[fadeIn_.3s_ease]" role="dialog" aria-modal="true" aria-label={list[open].title} onClick={() => setOpen(null)}>
           <div className="relative w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl"><Photo src={list[open].photo} alt={list[open].title} emoji={list[open].emoji} seed={open + 1} /></div>
             <p className="mt-4 text-center font-display text-xl font-extrabold">{list[open].title}</p>
@@ -188,10 +172,10 @@ export function Testimonials() {
               {items.map((t, k) => (
                 <figure key={k} aria-hidden={k !== i} className="relative w-full shrink-0 bg-cream p-8 sm:p-14">
                   <Quote className="absolute right-8 top-8 h-16 w-16 text-rose/15" />
-                  <Stars n={t.stars} />
+                  {t.stars > 0 && <Stars n={t.stars} />}
                   <blockquote className="mt-5 font-display text-xl font-bold leading-snug sm:text-3xl">“{t.text}”</blockquote>
                   <figcaption className="mt-8 flex items-center gap-4">
-                    <span className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-white"><Photo src={t.photo} alt={t.name} label={t.name} seed={k + 2} className="[&>span]:!text-lg" /></span>
+                    <span className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-white"><Photo src={t.photo} alt={t.name} label={t.name} emoji={t.emoji} seed={k + 2} className="[&>span]:!text-lg" /></span>
                     <span><b className="block font-display">{t.name}</b><span className="text-sm text-navy/60">{t.role}</span></span>
                   </figcaption>
                 </figure>
@@ -224,7 +208,7 @@ export function Testimonials() {
 export function Online() {
   return (
     <section id="online" className="relative overflow-hidden bg-navy py-24 text-white sm:py-32">
-      <div className="absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-violet/40 blur-[120px]" />
+      <div className="absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-violet/40 glow" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow={online.eyebrow} title={online.title} light center={false} />
@@ -244,7 +228,7 @@ export function Online() {
         </div>
         {/* Mockup de videochamada */}
         <div className="relative" data-reveal="right" aria-hidden="true">
-          <div className="rounded-[2rem] bg-white/10 p-3 shadow-2xl ring-1 ring-white/20 backdrop-blur">
+          <div className="rounded-[2rem] bg-white/10 p-3 shadow-2xl ring-1 ring-white/20">
             <div className="flex items-center gap-1.5 px-2 pb-3"><span className="h-3 w-3 rounded-full bg-rose" /><span className="h-3 w-3 rounded-full bg-amber-400" /><span className="h-3 w-3 rounded-full bg-emerald-400" /><span className="ml-3 text-xs text-white/60">Aula ao vivo · Bloom</span></div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-3 aspect-video overflow-hidden rounded-2xl"><Photo alt="Professor(a)" emoji="👩‍🏫" seed={0} /></div>

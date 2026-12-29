@@ -1,12 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Award, Clock, MapPin, Users, CalendarDays, Timer, Check } from 'lucide-react'
 import { courses, levels, formats, methodology, reasons, whatsapp } from '../content'
 import { Icon, SectionHeading, WaButton } from '../components/ui'
 import { Hummingbird } from '../components/brand'
-import { gsap, prefersReducedMotion } from '../lib/motion'
 
 /* ---------- Card com efeito 3D tilt ---------- */
-function TiltCard({ children, className = '' }) {
+function TiltCard({ children, className = '', style }) {
   const ref = useRef(null)
   const onMove = (e) => {
     if (e.pointerType !== 'mouse') return
@@ -19,7 +18,7 @@ function TiltCard({ children, className = '' }) {
   }
   const reset = () => { ref.current.style.setProperty('--rx', '0deg'); ref.current.style.setProperty('--ry', '0deg') }
   return (
-    <div ref={ref} onPointerMove={onMove} onPointerLeave={reset} className={`tilt group relative ${className}`}>
+    <div ref={ref} onPointerMove={onMove} onPointerLeave={reset} style={style} className={`tilt group relative ${className}`}>
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: 'radial-gradient(400px circle at var(--mx) var(--my), rgba(255,255,255,.35), transparent 40%)' }} />
       {children}
     </div>
@@ -28,25 +27,15 @@ function TiltCard({ children, className = '' }) {
 
 export function Courses() {
   const [lang, setLang] = useState(0)
-  const grid = useRef(null)
   const current = courses.languages[lang]
-  const switchTo = (i) => {
-    if (i === lang) return
-    if (prefersReducedMotion() || !grid.current) return setLang(i)
-    gsap.to(grid.current.children, {
-      opacity: 0, y: 20, duration: 0.25, stagger: 0.03, onComplete: () => {
-        setLang(i)
-        requestAnimationFrame(() => gsap.fromTo(grid.current.children, { opacity: 0, y: 40, rotateX: -15 }, { opacity: 1, y: 0, rotateX: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' }))
-      },
-    })
-  }
+  const switchTo = (i) => setLang(i)
   return (
     <section id="cursos" className="relative overflow-hidden bg-navy-900 py-24 text-white sm:py-32">
-      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet/30 blur-[120px]" />
-      <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-rose/25 blur-[120px]" />
+      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet/30 glow" />
+      <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-rose/25 glow" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading eyebrow={courses.eyebrow} title={courses.title} subtitle={courses.subtitle} light />
-        <div role="tablist" aria-label="Idioma" className="relative mx-auto mb-12 flex w-fit rounded-full bg-white/10 p-1.5 backdrop-blur" data-reveal>
+        <div role="tablist" aria-label="Idioma" className="relative mx-auto mb-12 flex w-fit rounded-full bg-white/10 p-1.5" data-reveal>
           <span className="absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-rose shadow-lg transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)]" style={{ transform: `translateX(${lang * 100}%)` }} />
           {courses.languages.map((l, i) => (
             <button key={l.id} role="tab" aria-selected={lang === i} aria-controls="painel-cursos" onClick={() => switchTo(i)}
@@ -55,10 +44,10 @@ export function Courses() {
             </button>
           ))}
         </div>
-        <div id="painel-cursos" role="tabpanel" ref={grid} className="grid gap-6 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+        <div id="painel-cursos" role="tabpanel" className="grid gap-6 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-3" data-stagger>
           {current.items.map((c, i) => (
-            <TiltCard key={current.id + c.id} className="rounded-3xl">
-              <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[.07] p-7 backdrop-blur-md transition-colors duration-300 hover:border-white/25 hover:bg-white/[.1]">
+            <TiltCard key={current.id + c.id} className="rounded-3xl animate-[fadeIn_.5s_ease_both]" style={{ animationDelay: `${i * 60}ms` }}>
+              <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[.07] p-7 transition-colors duration-300 hover:border-white/25 hover:bg-white/[.1]">
                 <div className="tilt-pop flex items-center justify-between">
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-3xl shadow-lg" aria-hidden="true">{c.icon}</span>
                   <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold">{current.label}</span>
@@ -83,32 +72,21 @@ export function Courses() {
 }
 
 export function Levels() {
-  const root = useRef(null)
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 70%', once: true } })
-      tl.from('[data-step]', { y: 80, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'back.out(1.6)' })
-        .from('[data-step-bar]', { scaleY: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out' }, 0.2)
-        .from('[data-climber]', { x: -300, y: 120, opacity: 0, duration: 1.4, ease: 'power2.out' }, 0.8)
-    }, root)
-    return () => ctx.revert()
-  }, [])
   return (
-    <section id="niveis" ref={root} className="bg-cream py-24 sm:py-32">
+    <section id="niveis" className="bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading eyebrow={levels.eyebrow} title={levels.title} />
         {/* Escada (desktop) */}
         <div className="relative hidden h-[26rem] md:block">
-          <div data-climber className="absolute right-0 top-[-3.5rem] z-10 w-16" aria-hidden="true"><div className="-scale-x-100"><Hummingbird className="floaty w-full" /></div></div>
-          <ol className="absolute inset-0 grid grid-cols-5 items-end gap-3">
+          <div className="absolute right-0 top-[-3.5rem] z-10 w-16" aria-hidden="true"><div className="-scale-x-100"><Hummingbird className="floaty w-full" /></div></div>
+          <ol className="absolute inset-0 grid grid-cols-5 items-end gap-3" data-stagger>
             {levels.steps.map((s, i) => (
-              <li key={s.name} data-step className="flex h-full flex-col justify-end">
+              <li key={s.name} className="flex h-full flex-col justify-end">
                 <div className="mb-3 px-1">
                   <h3 className="text-lg font-extrabold">{s.name}</h3>
                   <p className="text-sm text-navy/60">{s.text}</p>
                 </div>
-                <div data-step-bar className="origin-bottom rounded-t-3xl p-4 text-white shadow-xl" style={{ height: `${22 + i * 14}%`, background: `linear-gradient(180deg, ${['#2E7DD7', '#4D63EA', '#6D4AFF', '#A044C8', '#E0394A'][i]}, #1B2A5C)` }}>
+                <div className="origin-bottom rounded-t-3xl p-4 text-white shadow-xl" style={{ height: `${22 + i * 14}%`, background: `linear-gradient(180deg, ${['#2E7DD7', '#4D63EA', '#6D4AFF', '#A044C8', '#E0394A'][i]}, #1B2A5C)` }}>
                   <span className="font-display text-3xl font-black opacity-90">{String(i + 1).padStart(2, '0')}</span>
                   <span className="mt-1 flex items-center gap-1 text-sm font-semibold"><Timer className="h-4 w-4" />{s.time}</span>
                 </div>
@@ -172,7 +150,7 @@ export function Methodology() {
           {methodology.steps.map((s, i) => (
             <li key={s.name} className="group relative flex gap-4 md:flex-col md:items-center md:text-center">
               <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white shadow-lg ring-4 ring-cream transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-                <span className="absolute inset-0 animate-[spin_8s_linear_infinite] rounded-full border-2 border-dashed border-violet/40" />
+                <span className="absolute inset-0 rounded-full border-2 border-dashed border-violet/40" />
                 <Icon name={s.icon} className="h-8 w-8 text-rose" />
                 <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-xs font-black text-white">{i + 1}</span>
               </span>

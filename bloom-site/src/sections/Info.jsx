@@ -4,7 +4,6 @@ import { tips, faq, contact, footer, nav, whatsapp, site } from '../content'
 import { SectionHeading, SocialIcon, WaButton, WhatsAppIcon } from '../components/ui'
 import { Logo } from '../components/brand'
 import { waHref, onWaClick } from '../lib/whatsapp'
-import { scrollToHash } from '../lib/motion'
 
 export function Tips() {
   const dayIndex = useMemo(() => Math.floor(Date.now() / 86400000) % tips.expressions.length, [])
@@ -42,7 +41,7 @@ export function Tips() {
             {tips.posts.map((p) => (
               <a key={p.title} href={p.link || tips.instagram} target="_blank" rel="noopener noreferrer"
                 className={`group relative flex aspect-square flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-lg transition-transform duration-500 hover:-translate-y-1 hover:rotate-[-1deg] ${p.color}`}>
-                <span className="w-fit rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{p.tag}</span>
+                <span className="w-fit rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">{p.tag}</span>
                 <h3 className="font-display text-lg font-extrabold leading-tight sm:text-xl">{p.title}</h3>
                 <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 opacity-0 transition-all duration-300 group-hover:opacity-100"><ArrowUpRight className="h-4 w-4" /></span>
               </a>
@@ -113,7 +112,7 @@ export function Contact() {
             </div>
           </div>
           <form onSubmit={submit} className="relative overflow-hidden rounded-[2rem] bg-navy p-7 text-white shadow-xl sm:p-9" data-reveal="right">
-            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-rose/30 blur-3xl" />
+            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-rose/30 glow" />
             <h3 className="relative text-2xl font-extrabold sm:text-3xl">{contact.formTitle}</h3>
             <p className="relative mt-2 text-white/70">Preencha e envie direto para o nosso WhatsApp.</p>
             <div className="relative mt-7 space-y-4">
@@ -138,7 +137,6 @@ export function Contact() {
 }
 
 export function Footer() {
-  const go = (e, href) => { e.preventDefault(); scrollToHash(href) }
   const socials = footer.socials.filter((s) => s.url)
   return (
     <footer className="relative overflow-hidden bg-navy-900 pt-20 text-white">
@@ -157,8 +155,7 @@ export function Footer() {
         <nav aria-label="Links rápidos">
           <h3 className="font-display font-extrabold">Links rápidos</h3>
           <ul className="mt-4 space-y-2 text-white/70">
-            {nav.map((n) => <li key={n.href}><a href={n.href} onClick={(e) => go(e, n.href)} className="hover:text-white">{n.label}</a></li>)}
-            <li><a href="#teste" onClick={(e) => go(e, '#teste')} className="hover:text-white">Teste de nível</a></li>
+            {nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>)}
             {footer.studentArea && <li><a href={footer.studentArea} target="_blank" rel="noopener noreferrer" className="font-semibold text-rose hover:text-white">Área do aluno →</a></li>}
           </ul>
         </nav>
