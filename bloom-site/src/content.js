@@ -148,7 +148,7 @@ export const directors = {
 export const stats = [
   // ✏️ TROCAR — valores reais
   { value: 500, suffix: '+', label: 'alunos atendidos' },
-  { value: 6, suffix: '', label: 'anos de história' },
+  { value: 7, suffix: '', label: 'anos de história' },
   { value: 40, suffix: '+', label: 'turmas formadas' },
   { value: 98, suffix: '%', label: 'de satisfação' },
 ]
